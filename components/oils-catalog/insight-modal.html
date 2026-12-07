@@ -24,37 +24,37 @@
       </div>
     </div>
 
-    <!-- 自然醫學調息箋 -->
-    <div class="doctor-prescription-box">
-      <div class="prescription-title">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 2v20M2 12h20"/>
-        </svg>
-        <span>自然醫學建議 · 性味調息指引</span>
-      </div>
-      <div id="m-doctor" class="prescription-content">主調和身心、平衡能量。</div>
-    </div>
-
-    <!-- 心靈指引與脈輪對應 -->
-    <div class="insight-meta-box">
-      <div class="insight-meta-row">
-        <b class="insight-meta-label">🌿 心靈指引：</b>
-        <span id="m-guidance">--</span>
-      </div>
-      <div class="insight-meta-row">
-        <b class="insight-meta-label">🧘 脈輪對應：</b>
-        <span id="m-chakra">--</span>
-      </div>
-    </div>
-
-    <!-- 款待行動按鈕列 -->
+    <!-- 款待行動按鈕列（與傳統文獻隔離） -->
     <div class="insight-actions-row">
       <button type="button" id="m-add-cart-btn" class="modal-cart-cta">
         <span>＋ 加入調息清單</span>
       </button>
       <a href="booking.html" class="modal-book-cta">
-        <span>預約一對一調配處方 →</span>
+        <span>預約一對一香氛體驗 →</span>
       </a>
     </div>
+
+    <hr class="compliance-divider">
+
+    <!-- 心靈指引 -->
+    <div class="insight-meta-box">
+      <div class="insight-meta-row">
+        <b class="insight-meta-label">🌿 心靈指引：</b>
+        <span id="m-guidance">--</span>
+      </div>
+    </div>
+
+    <!-- 獨立折疊隔離區：植物文化與古籍小百科（預設收合） -->
+    <details class="botanical-encyclopedia-details" id="m-botanical-details">
+      <summary class="botanical-encyclopedia-summary">📜 植物文化與古籍小百科</summary>
+      <div class="botanical-encyclopedia-body">
+        <div class="botanical-reference-label">『植物精油』· 傳統文獻記載參考</div>
+        <div id="m-doctor" class="prescription-content">傳統典籍多記載其草木氣息恬淡溫潤，供日常香氛文化賞析參考。</div>
+        <div class="insight-meta-row" style="margin-top:8px;">
+          <b class="insight-meta-label">🧘 脈輪文化對應：</b>
+          <span id="m-chakra">--</span>
+        </div>
+      </div>
+    </details>
   </div>
 </div>

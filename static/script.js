@@ -635,17 +635,16 @@
             </div>
           </div>
           <div id="im-unlocked-content" style="display:none;">
-            <div class="doctor-prescription-box" id="im-doc-box">
-              <div class="prescription-title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2v20M2 12h20"/>
-                </svg>
-                自然醫學建議 · 性味調息指引
-              </div>
-              <div id="im-doctor" class="prescription-content"></div>
-            </div>
             <div class="im-guidance" id="im-guidance"></div>
-            <div class="im-chakra" id="im-chakra"></div>
+            <hr class="compliance-divider">
+            <details class="botanical-encyclopedia-details" id="im-botanical-details">
+              <summary class="botanical-encyclopedia-summary">📜 植物文化與古籍小百科</summary>
+              <div class="botanical-encyclopedia-body">
+                <div class="botanical-reference-label">『植物精油』· 傳統文獻記載參考</div>
+                <div id="im-doctor" class="prescription-content"></div>
+                <div class="im-chakra" id="im-chakra" style="margin-top:8px;"></div>
+              </div>
+            </details>
           </div>
         </div>
       </div>`;
@@ -749,11 +748,13 @@
     el.querySelector('#im-chakra').textContent = '';
     const docEl = el.querySelector('#im-doctor');
     if (docEl) docEl.textContent = '';
+    const botDet = el.querySelector('#im-botanical-details');
+    if (botDet) botDet.open = false;
 
     if (isVerifiedLineSession()) {
       el.querySelector('#im-guidance').textContent = card.guidance || '';
-      el.querySelector('#im-chakra').textContent = card.chakra ? `脈輪：${card.chakra}` : '';
-      if (docEl) docEl.textContent = card.doctor_advice || '主調和身心、平衡能量。';
+      el.querySelector('#im-chakra').textContent = card.chakra ? `脈輪文化對應：${card.chakra}` : '';
+      if (docEl) docEl.textContent = card.doctor_advice || '傳統典籍多記載其草木氣息恬淡溫潤，供日常香氛文化賞析參考。';
       showUnlockedContent(el);
     }
 
@@ -858,8 +859,8 @@
   // 模式 6-9：在解牌結果最後，依「未來/解方」位置抽到的精油卡，附上一份通用的
   // 擴香與滾珠調油建議（標準芳療稀釋比例，非醫療劑量指示）。
   function buildO2OSuggestion(card){
-    return `擴香建議：3～5 滴「${card.name}」加入擴香機，讓香氣陪伴這段轉化。\n`
-      + `滾珠調油：「${card.name}」3～4 滴＋10ml 基底油（如荷荷芭油），約 2% 稀釋濃度，可隨身滾塗於手腕或頸後。`;
+    return `擴香比例參考：3～5 滴「${card.name}」加入擴香機，讓香氣陪伴這段日常時光。\n`
+      + `滾珠調油參考：「${card.name}」3～4 滴＋10ml 基底油（如荷荷芭油），約 2% 稀釋濃度，可隨身滾塗於手腕或頸後。`;
   }
 
   function renderO2OPrescription(){
@@ -878,7 +879,7 @@
     el.id = 'o2o-panel';
     el.className = 'o2o-panel';
     el.innerHTML = `
-      <div class="o2o-title">🌿 實體精油處方箋</div>
+      <div class="o2o-title">🌿 日常香氛選品筆記</div>
       ${targets.map(t => `
         <div class="o2o-item">
           <div class="o2o-label">${escapeHtml(t.label)}</div>

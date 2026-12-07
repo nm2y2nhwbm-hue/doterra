@@ -126,6 +126,78 @@ class TestSecurityAndComplianceAudit(unittest.TestCase):
         self.assertTrue(hasattr(payment_manager.order_store, "save_order"))
         self.assertTrue(hasattr(payment_manager.order_store, "update_status"))
 
+    def test_tw_jp_rolling_compliance_prohibited_copy(self):
+        """TW-JP 合規守護 v3.0：確認全站文案、資料母體與 GAS 腳本不含禁止醫療與背書詞彙"""
+        statutory_disclaimer = (
+            "【合規聲明】本網站所載之植物屬性、傳統本草典籍記載與芳療文化筆記，"
+            "僅供歷史文化與日常香氛知識參考，非指涉任何產品具有醫療效能，"
+            "亦不作為醫療診斷、治療或預防疾病之依據。"
+        )
+        prohibited = [
+            "名醫建議", "醫師推薦", "處方", "治療", "療效",
+            "緩解病症", "改善體質", "自然醫學建議", "👨‍⚕️ 建議"
+        ]
+        target_files = [
+            BASE_DIR / "doterra.csv",
+            BASE_DIR / "indicator_cards.csv",
+            BASE_DIR / "static" / "oils-catalog.json",
+            BASE_DIR / "static" / "oils-knowledge.json",
+            BASE_DIR / "shortcuts" / "JIN.md",
+            BASE_DIR / "static" / "index.html",
+            BASE_DIR / "static" / "cards.html",
+            BASE_DIR / "static" / "oils.html",
+            BASE_DIR / "static" / "booking.html",
+            BASE_DIR / "static" / "cart.html",
+            BASE_DIR / "static" / "script.js",
+            BASE_DIR / "components" / "oils-catalog" / "insight-modal.html",
+        ]
+        violations = []
+        for path in target_files:
+            self.assertTrue(path.exists(), f"缺少合規稽核目標檔案：{path}")
+            content = path.read_text(encoding="utf-8-sig").replace(statutory_disclaimer, "")
+            for term in prohibited:
+                if term in content:
+                    violations.append(f"{path.relative_to(BASE_DIR)} 包含禁止詞彙：「{term}」")
+        self.assertEqual(len(violations), 0, "發現違反 TW-JP v3.0 規範之詞彙：\n" + "\n".join(violations))
+
+    def test_tw_jp_footer_disclaimer_on_public_pages(self):
+        """TW-JP 合規守護 v3.0：確認首頁與所有公開展示頁面頁尾皆固定渲染法定合規聲明"""
+        statutory_disclaimer = (
+            "【合規聲明】本網站所載之植物屬性、傳統本草典籍記載與芳療文化筆記，"
+            "僅供歷史文化與日常香氛知識參考，非指涉任何產品具有醫療效能，"
+            "亦不作為醫療診斷、治療或預防疾病之依據。"
+        )
+        public_pages = ["index.html", "cards.html", "oils.html", "booking.html", "cart.html"]
+        for page in public_pages:
+            html = (BASE_DIR / "static" / page).read_text(encoding="utf-8")
+            self.assertIn("<footer", html, f"{page} 缺少 <footer> 區塊")
+            self.assertIn(statutory_disclaimer, html, f"{page} 頁尾缺少法定【合規聲明】")
+
+    def test_tw_jp_ui_botanical_details_isolation(self):
+        """TW-JP 合規守護 v3.0：確認『植物精油』與古籍內容封裝於預設收合之「植物文化與古籍小百科」折疊元件"""
+        ui_targets = [
+            BASE_DIR / "static" / "oils.html",
+            BASE_DIR / "static" / "script.js",
+            BASE_DIR / "static" / "inventory.js",
+            BASE_DIR / "components" / "oils-catalog" / "insight-modal.html",
+        ]
+        for path in ui_targets:
+            content = path.read_text(encoding="utf-8")
+            self.assertIn("植物文化與古籍小百科", content, f"{path.name} 缺少「植物文化與古籍小百科」折疊區塊")
+            self.assertIn("『植物精油』", content, f"{path.name} 缺少『植物精油』標準標籤")
+            self.assertIn("<details", content, f"{path.name} 必須使用 <details> 隔離元件")
+            self.assertIsNone(
+                re.search(r"<details[^>]*botanical[^>]*\bopen\b", content, re.IGNORECASE),
+                f"{path.name} 之植物文化折疊元件不可預設展開 (open)"
+            )
+
+    def test_tw_jp_gas_shortcut_label_alignment(self):
+        """TW-JP 合規守護 v3.0：確認 GAS (shortcuts/JIN.md) 與捷徑手冊採用『植物精油』標籤標準"""
+        jin_code = (BASE_DIR / "shortcuts" / "JIN.md").read_text(encoding="utf-8")
+        self.assertIn("『植物精油』", jin_code)
+        self.assertIn("傳統文獻記載參考", jin_code)
+        self.assertNotIn("👨‍⚕️ 建議", jin_code)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -207,7 +207,7 @@
           pillarBadge += `<span class="seal-safety ${sClass}" style="font-size:10px; padding:2px 6px; margin-left:4px;">${escapeHtml(sLabel)}</span>`;
         }
         if (kInfo.doctor_advice) {
-          adviceHtml = `<div style="font-size:11.5px; color:var(--forest-deep); margin-top:5px; line-height:1.6; background:rgba(184,145,46,0.06); padding:4px 8px; border-radius:6px;">🌿 ${escapeHtml(kInfo.doctor_advice)}</div>`;
+          adviceHtml = `<details class="botanical-encyclopedia-details" style="margin-top:6px;"><summary class="botanical-encyclopedia-summary">植物文化與古籍小百科</summary><div class="botanical-encyclopedia-body"><div class="botanical-reference-label">『植物精油』· 傳統文獻記載參考</div><div>${escapeHtml(kInfo.doctor_advice)}</div></div></details>`;
         }
       }
 

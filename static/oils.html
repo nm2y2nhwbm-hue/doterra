@@ -12,8 +12,8 @@
 </script>
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>精油圖鑑 · 自然醫學調息與位格全書 · 雫之洞悉 · 返魂堂</title>
-  <meta name="description" content="雫之洞悉 · 返魂堂 精油圖鑑與自然醫學調息全書，結合生命之樹三大位格與中醫性味歸經。">
+  <title>精油圖鑑 · 植物芳香與位格全書 · 雫之洞悉 · 返魂堂</title>
+  <meta name="description" content="雫之洞悉 · 返魂堂 精油圖鑑與植物芳香全書，收錄產品規格與傳統植物文獻典籍。">
   <link rel="icon" href="favicon.png?v=3" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
   <link rel="stylesheet" href="style.css?v=20">
@@ -218,10 +218,10 @@
   <!-- 標題與引言 -->
   <div class="catalog-header">
     <img src="images/logo-emblem.png?v=3" alt="雫之洞悉" class="brand-title-emblem" style="width:72px; height:72px;">
-    <h1 class="catalog-title">精油圖鑑 · 自然醫學調息全書</h1>
+    <h1 class="catalog-title">精油圖鑑 · 植物芳香與位格全書</h1>
     <p class="catalog-desc">
-      融合<b>「生命之樹三大位格」</b>與<b>「自然醫學性味歸經」</b>。每款精油皆為對應身心靈當下氣血流轉的清涼甘露。<br>
-      點選任一張卡牌即可調閱其自然醫學調息指引、用法與安全塗抹指南。
+      彙整<b>「生命之樹三大位格」</b>與<b>「植物芳香文化典籍」</b>，呈現純粹植物氣息與規格總覽。<br>
+      點選任一張卡牌即可檢視產品物理規格，並可自行展開「植物文化與古籍小百科」閱覽傳統文獻記載。
     </p>
 
     <!-- 切換標籤列 -->
@@ -240,8 +240,8 @@
   <!-- 131 款全覽搜尋表 -->
   <section id="database-container" class="database-table-wrap" style="display:none;">
     <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-      <h3 style="margin:0; color:var(--forest-deep); font-size:16px;">dōTERRA 官方 131 款精油自然醫學理論庫</h3>
-      <input type="text" id="search-input" placeholder="輸入精油名稱、編號或效益搜尋..." oninput="searchDatabase()" 
+      <h3 style="margin:0; color:var(--forest-deep); font-size:16px;">dōTERRA 官方 131 款精油規格與植物文化典籍庫</h3>
+      <input type="text" id="search-input" placeholder="輸入精油名稱、編號或關鍵字搜尋..." oninput="searchDatabase()"
              style="padding:8px 14px; border-radius:16px; border:1px solid var(--gold-hairline); font-size:13px; width:260px; outline:none; background:#fff;">
     </div>
     <table class="database-table">
@@ -253,8 +253,8 @@
           <th>建議零售價</th>
           <th>位格歸屬</th>
           <th>用法標籤</th>
-          <th>塗抹建議</th>
-          <th>自然醫學建議 (性味歸經 + 核心效益)</th>
+          <th>稀釋指引</th>
+          <th>植物文化與古籍小百科（傳統文獻記載參考）</th>
         </tr>
       </thead>
       <tbody id="database-tbody"></tbody>
@@ -283,37 +283,38 @@
         </div>
       </div>
 
-      <!-- 自然醫學調息箋 -->
-      <div class="doctor-prescription-box">
-        <div class="prescription-title">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2v20M2 12h20"/>
-          </svg>
-          自然醫學建議 · 性味調息指引
-        </div>
-        <div id="m-doctor" class="prescription-content">--</div>
-      </div>
-
-      <!-- 心靈指引與脈輪 -->
-      <div style="background:rgba(75,99,80,0.06); border-radius:10px; padding:12px 14px; margin-bottom:14px; font-size:13px; line-height:1.8; color:var(--ink-soft);">
-        <div style="margin-bottom:6px;"><b style="color:var(--forest-deep);">🌿 心靈指引：</b><span id="m-guidance">--</span></div>
-        <div><b style="color:var(--forest-deep);">🧘 脈輪對應：</b><span id="m-chakra">--</span></div>
-      </div>
-
-      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+      <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
         <button type="button" id="m-add-cart-btn" class="modal-book-cta" style="background:var(--forest-deep);border:1px solid var(--gold-accent);flex:1;cursor:pointer;min-width:180px;">＋ 加入調息清單 (NT$ 1,200)</button>
-        <a href="booking.html" class="modal-book-cta" style="flex:1.2;min-width:200px;">預約一對一調配處方 →</a>
+        <a href="booking.html" class="modal-book-cta" style="flex:1.2;min-width:200px;">預約一對一香氛體驗 →</a>
       </div>
+
+      <hr class="compliance-divider">
+
+      <!-- 心靈指引 -->
+      <div style="background:rgba(75,99,80,0.06); border-radius:10px; padding:12px 14px; margin-bottom:12px; font-size:13px; line-height:1.8; color:var(--ink-soft);">
+        <div><b style="color:var(--forest-deep);">🌿 心靈指引：</b><span id="m-guidance">--</span></div>
+      </div>
+
+      <!-- 獨立折疊隔離區：植物文化與古籍小百科（預設收合） -->
+      <details class="botanical-encyclopedia-details" id="m-botanical-details">
+        <summary class="botanical-encyclopedia-summary">📜 植物文化與古籍小百科</summary>
+        <div class="botanical-encyclopedia-body">
+          <div class="botanical-reference-label">『植物精油』· 傳統文獻記載參考</div>
+          <div id="m-doctor" class="prescription-content">--</div>
+          <div style="margin-top:8px; font-size:12.5px; color:var(--ink-soft);"><b style="color:var(--forest-deep);">🧘 脈輪文化對應：</b><span id="m-chakra">--</span></div>
+        </div>
+      </details>
     </div>
   </div>
 
-  <!-- 正式頁尾（含日式落款印章） -->
+  <!-- 正式頁尾（含日式落款印章與法定合規聲明） -->
   <footer class="home-footer">
     <a href="admin.html" class="footer-logo-link" title="雫之洞悉 · 返魂堂" aria-label="雫之洞悉 · 返魂堂">
       <img src="images/brand-logo-transparent.png?v=3" alt="雫之洞悉 · 返魂堂" class="footer-logo">
     </a>
     <p>雫之洞悉 · 返魂堂 · 現代精油心靈指引卡</p>
     <p style="font-size:11px;opacity:0.75;margin:0;">MODERN OIL ORACLE</p>
+    <p class="compliance-footer-disclaimer">【合規聲明】本網站所載之植物屬性、傳統本草典籍記載與芳療文化筆記，僅供歷史文化與日常香氛知識參考，非指涉任何產品具有醫療效能，亦不作為醫療診斷、治療或預防疾病之依據。</p>
   </footer>
 
   <script>
@@ -438,7 +439,15 @@
           <td><span class="card-pillar-tag ${pClass}">${pillarTag}</span></td>
           <td>${usage}</td>
           <td>${dilution}</td>
-          <td style="font-size:12.5px; color:var(--ink); line-height:1.6;">${advice}</td>
+          <td style="font-size:12.5px; color:var(--ink); line-height:1.6;">
+            <details class="botanical-encyclopedia-details" style="margin:0;">
+              <summary class="botanical-encyclopedia-summary">植物文化與古籍小百科</summary>
+              <div class="botanical-encyclopedia-body">
+                <div class="botanical-reference-label">『植物精油』· 傳統文獻記載參考</div>
+                <div>${advice}</div>
+              </div>
+            </details>
+          </td>
         `;
         tbody.appendChild(tr);
       });
@@ -477,7 +486,9 @@
       sEl.textContent = c.dilution_guide === '直塗' ? '🌿 溫和可直塗' : c.dilution_guide === '敏感' ? '⚠️ 敏感膚質稀釋' : '💧 強效必須稀釋';
       sEl.className = 'seal-safety ' + (c.dilution_guide === '直塗' ? 'safety-direct' : c.dilution_guide === '敏感' ? 'safety-sensitive' : 'safety-dilute');
 
-      document.getElementById('m-doctor').textContent = c.doctor_advice || '主調和身心、平衡能量。';
+      const botDet = document.getElementById('m-botanical-details');
+      if (botDet) botDet.open = false;
+      document.getElementById('m-doctor').textContent = c.doctor_advice || '傳統典籍多記載其草木氣息恬淡溫潤，供日常香氛文化賞析參考。';
       document.getElementById('m-guidance').textContent = c.guidance || c.description;
       document.getElementById('m-chakra').textContent = c.chakra ? c.chakra : '心輪';
 

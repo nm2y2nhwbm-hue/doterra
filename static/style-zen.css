@@ -490,7 +490,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 var(
 }
 .mode7-tab-btn:active{ opacity:0.88; }
 
-/* ---------- O2O 實體精油處方箋 ---------- */
+/* ---------- O2O 日常香氛選品筆記 ---------- */
 .o2o-panel{
   width:100%; max-width:480px; margin:18px auto 0; background:#fffaf3;
   border:1px solid rgba(184,145,46,.4); border-radius:14px; padding:16px 18px;

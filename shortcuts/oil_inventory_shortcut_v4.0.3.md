@@ -61,7 +61,7 @@
 * **步驟說明**：
   1. 執行「掃描行動條碼或馬碼」（Mac 不支援此動作，以手動輸入/文字替代）[cite: 10]。
   2. 呼叫 `GAS ?action=lookupProduct&barcode=...`[cite: 10]。
-  3. 從回傳清單或字典中取得：`name`、`state`、`odate`、`edate`、`expired`、`notes`、`geminiPrompt`[cite: 10]。
+  3. 從回傳清單或字典中取得：`name`、`state`、`odate`、`edate`、`expired`、`notes`、`geminiPrompt`[cite: 10]（其中 `geminiPrompt` 依台日雙軌合規守護規範 v3.0 採用 `『植物精油』（傳統文獻記載參考）` 標籤，不含醫療建議字樣）。
   4. 將對應數值設為變數（`VarName`、`VarStatus`、`VarOpenDate`、`VarExpiryDate`、`VarIsExpired`、`VarNotes`、`geminiPrompt`）。
   5. **排版顯示**：透過內建文字樣板輸出精油詳細資訊：
      ```text

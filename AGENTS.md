@@ -41,7 +41,7 @@
 
 4. **Agent 4 → `/catalog/`、`doterra.csv`、`indicator_cards.csv`（商品與文案主編，資料母體合規把關）**
    - **專屬負責目錄**：`/catalog/` 與商品資料母體（`doterra.csv`, `indicator_cards.csv`）。
-   - **職責**：131 款精油資料庫維護、官方單一建議零售價審定、官方標準容量（15ml / 5ml / 10ml 滾珠 / 115ml）、合規自然醫學文案把關（消滅醫療法規爭議詞彙）、商品圖鑑同步腳本（`sync_catalog.py`）。
+   - **職責**：131 款精油資料庫維護、官方單一建議零售價審定、官方標準容量（15ml / 5ml / 10ml 滾珠 / 115ml）、台日雙軌 v3.0 去醫療化合規文案把關（徹底排除「名醫建議、醫師推薦、處方、治療、療效、緩解病症、改善體質」等詞彙，統一採客觀第三人稱歷史文獻記載語氣）、商品圖鑑同步腳本（`sync_catalog.py`）。
    - **嚴格守則**：不更動前後端程式碼與測試套件，僅專注於資料母體與文案合規。
 
 5. **Agent 5 → `/infra/`、`/supabase/`（維運與金流工程師，雲端基建與邊緣安全）**
@@ -88,6 +88,7 @@
 8. `admin-home.js` 負責後台首頁登入、管理員權限檢查與統計；`admin.js` 負責 reception 詳細列表與狀態操作。
 9. 抽卡分類「鏡子／河流／岔路」保持同一層並排；切換分類只更新下方子選單。
 10. Reception 的單筆刪除只刪除預約並保留對應抽牌；「全部歸零」必須經確認文字與第二次確認，並清除 `bookings`、`draws`、`booking_counters`。
+11. 全站遵守《台日雙軌滾動式合規守護規範 v3.0》：`static/index.html` 與所有公開展示頁面頁尾固定渲染法定【合規聲明】；『植物精油』（`傳統文獻記載參考`）與傳統五行／經絡文化內容必須獨立封裝於預設收合之「植物文化與古籍小百科」`<details>` 折疊區塊，與商品規格、價格及按鈕明確隔離，且嚴格套用 `DESIGN.md` 配色與字體規範。
 
 ## 主要程式邊界
 
@@ -139,24 +140,23 @@ git log --oneline --decorate -n 10
 - **一鍵全量深度測試**：執行 `python tests/run_all_tests.py`，驗收全量 12 大深度測試套件（100% 綠燈）。
 - **Git 完整性檢查**：所有變更執行 `git diff --check` 並檢視 `git diff --stat` 與完整 diff。
 - **JavaScript 語法檢查**：`node tests/test_js_syntax.js`（遞迴掃描全站 18 個 JS 腳本 AST 語法）。
-- **資安與法規邊界檢查**：`python -m unittest tests/test_security_audit.py`（XSS 轉義、雙寫持久化與自然醫學合規）。
+- **資安與法規邊界檢查**：`python -m unittest tests/test_security_audit.py`（XSS 轉義、雙寫持久化與台日雙軌 v3.0 合規掃描）。
 - **Python 後端與金流檢查**：`python -m unittest tests/test_api_endpoints.py` 與 `python -m unittest tests/test_payment_api.py`。
 - **HTML/CSS/瀏覽器流程修改後**：至少檢查首頁、`cards.html`、`booking.html`、`oils.html` 及受影響後台頁。
 - **LINE／LIFF 修改**：必須分別驗證一般瀏覽器與 LINE App 雙環境，確認防回音攔截與自動回傳順暢。
 - **Admin / reception / inventory 修改**：驗證未登入不顯示資料，登入後資料完全經由 `escapeHtml` 轉義防範 Stored XSS。
 - **Production URL 或監測設定修改後**：確認 `static/sites.js` 以 `https://doterra-two.vercel.app/booking.html` 作為正式 booking URL。
 
-## Git 與發布規則（對標 Dean 影片：1.主支 / 2.分支 雙層防呆體系）
+## Git 與發布規則（GitHub 兩分支防呆模式：`main` / `cart`）
 
 1. **1. 主支（`main` · 生產保護主幹）**：
    - 專案唯一的 Production Source of Truth。
    - **嚴禁任何 Agent 或人員直接在 `main` 進行 commit 或 push**。
-   - 僅接受通過 GitHub Actions CI 測試綠燈檢驗的 Pull Request (PR) 合併。
+   - 僅接受通過 GitHub Actions CI 與全量測試綠燈檢驗的 Pull Request (PR) 合併。
 
-2. **2. 分支（`feature/*`、`test/*` · 任務工作分支）**：
-   - 任何改動（包含 Agent 1 的 TDD 規格、業務邏輯開發、修復）**一律先從 `main` 切換出獨立分支**。
-   - 命名慣例：`feature/agent1-vibe-testing`、`fix/payment-hmac`。
-   - 所有測試（`python tests/run_all_tests.py`）必須在分支內部 100% 跑通。
+2. **2. 測試工作分支（`test/cart-management` · 即 `cart` 分支）**：
+   - 本專案維持 **GitHub 兩分支模式（`main` 與 `cart`）**，**嚴禁建立第三條分支**。
+   - 任何改動（包含合規更新、業務邏輯開發、修復與 TDD 測試）**一律在既有測試分支 `test/cart-management`（`cart`）內部進行**，並執行 `python tests/run_all_tests.py` 100% 跑通。
 
 3. **操作授權守則**：
    - 不得自行 commit、push、merge、force-push、刪 branch 或直接改 GitHub 設定。

@@ -175,7 +175,7 @@ function handleLookupProduct(e) {
     var infoData = infoSheet.getDataRange().getValues();
     for (var k = 1; k < infoData.length; k++) {
       if (cleanBarcode(infoData[k][0]) === searchKey) {
-        advice = `【${infoData[k][4]}】\n🌿 標籤：${infoData[k][2]}\n💧 塗抹：${infoData[k][3]}\n--------------------\n👨‍⚕️ 建議：\n${infoData[k][5]}`;
+        advice = `【${infoData[k][4]}】\n🌿 標籤：${infoData[k][2]}\n💧 塗抹：${infoData[k][3]}\n--------------------\n🌿 『植物精油』（傳統文獻記載參考）：\n${infoData[k][5]}`;
         break;
       }
     }

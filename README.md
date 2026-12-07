@@ -1,18 +1,18 @@
 # 現代精油心靈指引卡 · 雫之洞悉 · 返魂堂
-> **MODERN OIL ORACLE** —— 結合多特瑞純粹植物精油與日系塔羅直覺的 3 分鐘身心校準、自然醫學調息全書與五星 Agent 專業分工電商平台。
+> **MODERN OIL ORACLE** —— 結合多特瑞純粹植物精油與日系塔羅直覺的 3 分鐘身心校準、植物芳香文化圖鑑與六大 Agent 專業分工電商平台。
 
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-READY-355343?logo=vercel&logoColor=white)](https://doterra-two.vercel.app/)
 [![Render Backend](https://img.shields.io/badge/Render-Online-22c55e?logo=render&logoColor=white)](https://doterra-73pv.onrender.com/health)
 [![Supabase Database](https://img.shields.io/badge/Supabase-Healthy-3ecf8e?logo=supabase&logoColor=white)](https://supabase.com/)
 [![GitHub Actions CI](https://img.shields.io/badge/CI-Passing-brightgreen?logo=githubactions&logoColor=white)](https://github.com/nm2y2nhwbm-hue/doterra/actions)
-[![Agent Architecture](https://img.shields.io/badge/Architecture-5--Agent%20System-blueviolet)](AGENTS.md)
+[![Agent Architecture](https://img.shields.io/badge/Architecture-6--Agent%20System-blueviolet)](AGENTS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
 ## 📖 1. 專案名稱與一句話介紹
 
-**雫之洞悉 · 返魂堂（MODERN OIL ORACLE）** 是一套以日式款待美學（おもてなし）為核心打造的現代精油心靈互動系統。為繁忙的高壓現代人提供 3 分鐘身心自我校準儀式，無縫串聯 **LINE 官方帳號**、**LIFF 全螢幕抽卡**、**131 款自然醫學精油圖鑑**、**全站日式側滑購物車**、**線上預約接待後台**、**雲端庫存儀表板** 與 **五大 Agent 專業分工體系**。
+**雫之洞悉 · 返魂堂（MODERN OIL ORACLE）** 是一套以日式款待美學（おもてなし）為核心打造的現代精油心靈互動系統。為繁忙的高壓現代人提供 3 分鐘身心自我校準儀式，無縫串聯 **LINE 官方帳號**、**LIFF 全螢幕抽卡**、**131 款植物文化精油圖鑑**、**全站日式側滑購物車與全頁管理面板**、**線上預約接待後台**、**雲端庫存儀表板與 iOS 捷徑自動化** 及 **六大 Agent 專業分工體系**。
 
 * **正式線上展示站**：[https://doterra-two.vercel.app/](https://doterra-two.vercel.app/)
 * **LINE 官方應用入口**：[https://miniapp.line.me/2010916161-HrIOEAda](https://miniapp.line.me/2010916161-HrIOEAda)
@@ -34,9 +34,9 @@
   * 徹底去除雙軌定價疑惑，全站 131 款精油與 4 大禮盒全面採用台灣多特瑞官方單一「建議零售價」。
   * 規格嚴格落實多特瑞官方標準（15ml / 5ml / 10ml 滾珠 / 115ml 基底油）。
   * 首頁 4 大禮盒（鏡子組 NT$1,845、河流組 NT$1,965、岔路組 NT$4,895、客製滾珠油 NT$1,040）容量與價值精準對等。
-* 🌿 **131 款「精油圖鑑 · 自然醫學調息全書」**
-  * 完整收錄 131 款純粹單方與複方精油，依「中柱、右柱、左柱」三大身心位格、性味歸經與調息處方箋速查。
-  * 嚴格落實法規合規，以「自然醫學調息」取代宣稱療效的醫療診斷語彙。
+* 🌿 **131 款「精油圖鑑 · 植物芳香與位格全書」**
+  * 完整收錄 131 款純粹單方與複方精油，提供「中柱、右柱、左柱」三大位格歸屬、建議零售價與規格速查。
+  * 嚴格落實《台日雙軌滾動式合規守護規範 v3.0》：徹底移除醫療與背書用語，將**`『植物精油』`（傳統文獻記載參考）**封裝於預設收合之「植物文化與古籍小百科」`<details>` 折疊區塊，與商品規格、價格及按鈕明確隔離，並於所有公開頁面頁尾固定渲染法定【合規聲明】。
 * 📲 **LINE 官方帳號與 LIFF 原生無縫整合**
   * 圖文選單點選文字即時辨識，後台回傳帶直跳按鈕之 Flex Message 卡片。
   * 支援短效 Opaque Handoff 憑證，防止體驗碼於 URL 或前台被篡改偽造。
@@ -53,25 +53,25 @@
 
 ## 🏛️ 3. 六大 Agent 專業分工體系 (Six-Agent Architecture · 全端自動化編制)
 
-專案全面落實「測試先行 (TDD)、後端接力、前端收斂」之五星專業分工與目錄級三權分立，嚴禁越權跨目錄修改：
+專案全面落實「測試先行 (TDD)、後端接力、前端收斂、自動化串接」之六星專業分工與目錄級權責分立，嚴禁越權跨目錄修改：
 
 | 代理人角色 | 專屬目錄 | 職責與管轄範圍 |
 | :--- | :--- | :--- |
 | 🛡️ **Agent 1（品管與測試工程師）** | [`/tests/`](tests/)、[`/doc/test/`](doc/test/) | 第一順位品質守護，全站 12 大深度測試矩陣（Testing Depth 2.0）、CI/CD 管線（`.github/workflows/ci.yml` · Python 3.13 + Node 20）、對標林鼎淵（Dean Lin）《Vibe Coding Testing Practice》五步防呆 SOP，收錄完整教學規範、MSW Mock 伺服器與 DevPanel 測試面板資產（[`doc/test/reference-vibe-testing/`](doc/test/reference-vibe-testing/) 與 [`tests/reference/`](tests/reference/)） |
 | ⚙️ **Agent 2（後端工程師）** | [`/api/`](api/) | 核心業務邏輯與 API 路由藍圖（`/health`, `/api/oils`, `/api/draws`, `/api/payments/create`）、LINE Webhook 防回音路由、Supabase RPC 安全互動與金流訂單持久化 |
-| 🎨 **Agent 3（前端切版工程師）** | [`/components/`](components/)、[`/static/`](static/) | 日式美學 UI 元件庫（側滑購物車 Drawer、首頁選品、圖鑑彈窗）、CSS 和色樣式表、發布目錄 [`/static/`](static/)、全站 XSS `escapeHtml` 實體轉義，以及 React (Vite + React + TS) 元件現代化架構演進 |
-| 📦 **Agent 4（商品與文案主編）** | [`/catalog/`](catalog/) | 131 款精油資料庫母體（`doterra.csv`）、官方單一建議零售價審定、官方標準容量規範、合規自然醫學文案把關與商品圖鑑同步工具（`sync_catalog.py`） |
-| 💳 **Agent 5（維運與金流工程師）** | [`/infra/`](infra/) | 自訂獨立頂級網域 DNS 解析配置、Vercel 邊緣 CDN、Render 外部 Ingress 活躍保溫探測、綠界 ECPay / LINE Pay 第三方線上金流架構與 Supabase 憑證安全 |
-| 📱 **Agent 6（iOS 捷徑與自動化工程師）** | [`/shortcuts/`](shortcuts/) | 負責維護 `/shortcuts/oil_inventory_shortcut_v4.0.3.md` 的精油庫存管理 iOS 捷徑規格與自動化腳本，當前端或 GAS 後端 API 結構變動時比對並確保參數與字典設定保持同步，確保全端自動化流程一致性 |
+| 🎨 **Agent 3（前端切版工程師）** | [`/components/`](components/)、[`/static/`](static/) | 日式美學 UI 元件庫（側滑購物車 Drawer、首頁選品、圖鑑彈窗）、`DESIGN.md` 配色字體規範、TW-JP v3.0 折疊隔離與頁尾合規聲明、發布目錄 [`/static/`](static/)、全站 XSS `escapeHtml` 實體轉義，以及 React (Vite + React + TS) 元件現代化架構演進 |
+| 📦 **Agent 4（商品與文案主編）** | [`/catalog/`](catalog/) | 131 款精油資料庫母體（`doterra.csv`）、官方單一建議零售價審定、官方標準容量規範、TW-JP v3.0 去醫療化合規文案把關（`『植物精油』`·傳統文獻記載參考）與商品圖鑑同步工具（`sync_catalog.py`） |
+| 💳 **Agent 5（維運與金流工程師）** | [`/infra/`](infra/) | 自訂獨立頂級網域 DNS 解析配置、Vercel 邊緣 CDN、Render 外部 Ingress 活躍保溫探測、LINE Pay v3 Sandbox 金流架構與 Supabase 憑證安全 |
+| 📱 **Agent 6（iOS 捷徑與自動化工程師）** | [`/shortcuts/`](shortcuts/) | 負責維護 `/shortcuts/oil_inventory_shortcut_v4.0.3.md` 的精油庫存管理 iOS 捷徑規格與 GAS 腳本（`JIN.md`），當前端或 GAS API 結構與合規標籤（`『植物精油』`）變動時比對並確保參數與字典同步 |
 
 ---
 
-### 🛡️ 3.1 雙層分支保護機制（Poka-Yoke 防呆鐵律）
+### 🛡️ 3.1 兩分支防呆保護機制（`main` / `cart` 模式）
 
-專案嚴格貫徹日本 5S 與林鼎淵工程防護規範：
-1. **👑 1. 主分支 (`main`)**：唯一的 Production Source of Truth，受 GitHub Branch Protection 保護，嚴禁未經測試直接推送。
-2. **🛡️ 2. 測試分支 (`test/agent1-vibe-testing`)**：所有 AI 協同開發、新功能測試與 Bug 修復的專屬工作分支。
-3. **🚦 品質驗收鐵律**：**「測試分支執行 `python tests/run_all_tests.py` 獲得 100% 綠燈驗收通過後，才准併入主分支 main」**。
+專案嚴格維持 GitHub 兩分支模式，貫徹日本 5S 與工程防護規範：
+1. **👑 1. 主分支 (`main`)**：唯一的 Production Source of Truth，受分支保護，嚴禁未經測試或未經使用者授權直接 commit／push。
+2. **🛡️ 2. 測試工作分支 (`test/cart-management`，即 `cart` 分支)**：本專案唯一的開發與測試分支，嚴禁建立第三條分支；所有新功能、TW-JP v3.0 合規修訂與測試皆於此分支進行。
+3. **🚦 品質驗收鐵律**：**「於測試分支執行 `python tests/run_all_tests.py` 與 `git diff --check` 獲得 100% 綠燈驗收通過並經使用者確認後，才准合併至主分支 `main`」**。
 
 ---
 
@@ -81,45 +81,40 @@
 
 #### 🚀 指令 A：六星 Subagent 協同團隊裂變標準指令（全自動模式）
 ```text
-/teamwork-preview 請讀取本專案根目錄之 AGENTS.md，嚴格依據最新「五星專業分工架構（TDD 品管優先編制）」組建協同團隊。
+/teamwork-preview 請讀取本專案根目錄之 AGENTS.md，嚴格依據最新「六星專業分工架構（全端自動化編制）」組建協同團隊。
 
 【重要命名要求】：調用 Subagent 時，請將各子代理的 Role（名稱）嚴格命名為帶有編號的完整格式，不得省略 Agent 編號：
 
 1. Role: "Agent 1: 品管與測試工程師 (/tests/, CI/CD)"
-   - 專屬邊界 `/tests/`：第一順位品質守護，優先執行全站 12 大深度自動化測試矩陣（`run_all_tests.py`）與全站「照妖鏡」資安審計，產出驗收報告與待修清單。
+   - 專屬邊界 `/tests/`：第一順位品質守護，優先執行全站 12 大深度自動化測試矩陣（`run_all_tests.py`）與全站「照妖鏡」資安與 TW-JP v3.0 合規審計，產出驗收報告與待修清單。
 2. Role: "Agent 2: 後端工程師 (/api/, line_bot.py)"
    - 專屬邊界 `/api/` 與進入點 `line_bot.py`：依據 Agent 1 驗收報告實作 Flask API、防回音 Webhook、Supabase RPC 安全交互與金流訂單持久化。
 3. Role: "Agent 3: 前端切版工程師 (/components/, /static/)"
-   - 專屬邊界 `/components/` 與 `/static/`：對接已通過 Agent 1 驗收與 Agent 2 實作之穩定 API，優化日式美學 UI、購物車 Drawer 與落實全站 XSS `escapeHtml` 轉義。
+   - 專屬邊界 `/components/` 與 `/static/`：對接已通過 Agent 1 驗收與 Agent 2 實作之穩定 API，對齊 `DESIGN.md` 日式美學 UI、TW-JP v3.0 折疊隔離與頁尾合規聲明、購物車 Drawer 與落實全站 XSS `escapeHtml` 轉義。
 4. Role: "Agent 4: 商品與文案主編 (/catalog/, doterra.csv)"
-   - 專屬邊界 `/catalog/`：維護 131 款精油母體資料庫、官方定價審定、規格容量統一與自然醫學合規文案把關。
+   - 專屬邊界 `/catalog/`：維護 131 款精油母體資料庫、官方定價審定、規格容量統一與 TW-JP v3.0 去醫療化合規文案把關。
 5. Role: "Agent 5: 維運與金流工程師 (/infra/)"
-   - 專屬邊界 `/infra/`：負責 Vercel 邊緣 CDN、自訂網域 DNS、Render 外部 Ingress 活躍保溫、金流閘道器架構與憑證安全。
+   - 專屬邊界 `/infra/`：負責 Vercel 邊緣 CDN、自訂網域 DNS、Render 外部 Ingress 活躍保溫、LINE Pay 金流閘道器架構與憑證安全。
 6. Role: "Agent 6: iOS 捷徑與自動化工程師 (/shortcuts/)"
-   - 專屬邊界 `/shortcuts/`：負責維護 `/shortcuts/oil_inventory_shortcut_v4.0.3.md` 的精油庫存管理 iOS 捷徑規格與自動化腳本，當前端或 GAS 後端 API 結構變動時比對並確保參數與字典設定保持同步，確保全端自動化流程一致性。
+   - 專屬邊界 `/shortcuts/`：負責維護 `/shortcuts/oil_inventory_shortcut_v4.0.3.md` 的精油庫存管理 iOS 捷徑規格與 GAS 腳本（`JIN.md`），確保參數、字典設定與 `『植物精油』` 合規標籤保持同步。
 
 請各 Subagent 先執行工作前 Git 狀態點檢，嚴格恪守目錄邊界，依序推進任務並向主控回報成果！
 ```
 
-#### 🧹 指令 B：全站 5S 目錄邊界整頓 ＋ Git 全自動同步指令
+#### 🧹 指令 B：全站 5S 目錄邊界整頓 ＋ 測試分支同步指令
 ```text
-請依據根目錄之 AGENTS.md「五星專業分工架構（TDD 品管優先編制）」，即刻執行「全站 5S 目錄邊界徹底整頓」與「Git 自動化同步」：
+請依據根目錄之 AGENTS.md「六星專業分工架構（全端自動化編制）」，即刻執行「全站 5S 目錄邊界徹底整頓」與「測試分支自檢」：
 
 【第一階段：全站 5S 目錄分類與純淨化】
-1. 嚴格對照五大 Agent 專屬管轄目錄與根目錄邊界（Agent 1: tests, Agent 2: api/line_bot, Agent 3: components/static, Agent 4: catalog/doterra.csv, Agent 5: infra/supabase）。
+1. 嚴格對照六大 Agent 專屬管轄目錄與根目錄邊界（Agent 1: tests, Agent 2: api/line_bot, Agent 3: components/static, Agent 4: catalog/doterra.csv, Agent 5: infra/supabase, Agent 6: shortcuts）。
 2. 徹底清理專案中的 `__pycache__`、臨時暫存檔、無效碎檔與幽靈空目錄。
 3. 【防呆鐵律】：資料母體 `doterra.csv` 與進入點 `line_bot.py` 維持現有絕對/相對路徑參照，禁止破壞 Production 行為。
 
 【第二階段：全量自動化測試健康自檢】
-- 執行 `python tests/run_all_tests.py`，確保全站 12 大深度測試矩陣 100% 綠燈全數通過，無任何斷言失敗。
+- 執行 `python tests/run_all_tests.py` 與 `git diff --check`，確保全站 12 大深度測試矩陣 100% 綠燈全數通過，無任何斷言失敗。
 
-【第三階段：Git 全自動同步推送】
-- 測試全綠燈後，立即執行 Git 操作：
-  1. `git add -A`
-  2. `git commit -m "feat(5s): 依五星 TDD 架構完成目錄邊界 5S 整頓與全站測試綠燈驗收"`
-  3. `git push origin main`
-
-完成後，請輸出整頓後的「五星專案結構樹狀圖」與「Git 推送成功之 Commit 摘要」！
+【第三階段：兩分支安全提報（不直接推 main）】
+- 確認位於既有測試分支（`test/cart-management`，即 `cart` 分支），列出變更清單與 commit 訊息供使用者確認後再行提交！
 ```
 
 ---
@@ -194,7 +189,7 @@ python catalog/sync_catalog.py
 
 ---
 
-## 📁 6. 5S 目錄結構與五星 Agent 邊界
+## 📁 6. 5S 目錄結構與六大 Agent 邊界
 
 ```text
 doterra/
@@ -219,15 +214,20 @@ doterra/
 │   ├── README.md              # Agent 5 多雲與資安守則
 │   ├── dns_custom_domain.md   # 自訂頂級網域 DNS 解析指南
 │   └── payment_gateway_blueprint.md # 綠界 / LINE Pay 金流串接架構
+├── shortcuts/                 # 📱 Agent 6: iOS 捷徑規格與 GAS 自動化目錄
+│   ├── oil_inventory_shortcut_v4.0.3.md # 精油庫存管理 iOS 捷徑架構手冊
+│   └── JIN.md                 # No.72.4 防呆版 GAS 核心腳本（geminiPrompt 採『植物精油』標籤）
 ├── static/                    # 🎨 Agent 3: 正式發布靜態目錄（Vercel 部署目標）
-│   ├── index.html             # 官網首頁（含調息選品商城）
-│   ├── cards.html             # 12 牌陣線上抽卡主頁
-│   ├── oils.html              # 精油圖鑑 · 自然醫學調息全書
-│   ├── booking.html           # 貴賓一對一預約表單
+│   ├── index.html             # 官網首頁（含選品商城與頁尾【合規聲明】）
+│   ├── cards.html             # 12 牌陣線上抽卡主頁（含植物文化折疊小百科與頁尾【合規聲明】）
+│   ├── oils.html              # 精油圖鑑 · 植物芳香與位格全書（含預設收合折疊隔離與【合規聲明】）
+│   ├── cart.html              # 購物車專屬全頁管理面板（LINE Pay 沙盒結帳與【合規聲明】）
+│   ├── booking.html           # 貴賓一對一預約表單（含頁尾【合規聲明】）
 │   ├── reception.html         # 受付與抽牌紀錄後台
-│   ├── inventory.html         # 精油庫存儀表板
+│   ├── inventory.html         # 精油庫存儀表板（支援 Apple 捷徑喚起）
 │   ├── sites.html             # 站點健康監測中心
-│   ├── oils-catalog.json      # 131 款建議零售價高速 JSON
+│   ├── oils-catalog.json      # 69 款建議零售價與傳統文獻高速 JSON
+│   ├── oils-knowledge.json    # 131 款精油圖鑑知識庫 JSON
 │   ├── images/                # 品牌 Logo、卡牌與選品圖檔
 │   └── fonts/                 # LINESeedTW 繁體中文 WebFont
 ├── supabase/                  # 💳 Agent 5: 資料庫 SQL 遷移紀錄與 Edge Functions
@@ -237,8 +237,8 @@ doterra/
 │   ├── QA_ACCEPTANCE_CRITERIA.md# 全站健康度與各工位驗收標準清單
 │   ├── run_all_tests.py       # 雙環境全量一鍵測試調度器
 │   ├── test_api_endpoints.py  # 後端 API、防偽邊界與防回音測試
-│   ├── test_payment_api.py    # 綠界 / LINE Pay 金流防偽強制重算測試
-│   ├── test_security_audit.py # 全站資安照妖鏡、XSS 轉義與自然醫學法規測試
+│   ├── test_payment_api.py    # LINE Pay 金流防偽強制重算測試
+│   ├── test_security_audit.py # 全站資安照妖鏡、XSS 轉義與 TW-JP v3.0 合規測試
 │   ├── test_experience_handoff.py# 短效 Token 加密與防刷邊界測試
 │   ├── test_catalog_integrity.py # 建議零售價與官方規格完整性測試
 │   ├── test_catalog_sync.py   # 目錄 CSV/JSON 1:1 精準映射測試
@@ -249,7 +249,7 @@ doterra/
 │   ├── test_cart_integration.js # 購物車與預約結帳合約整合測試
 │   └── test_supabase_client.js# 前端 RPC 客戶端安全測試
 │
-├── AGENTS.md                  # 📁 根目錄全域: 五大 Agent 職責邊界與開發憲法
+├── AGENTS.md                  # 📁 根目錄全域: 六大 Agent 職責邊界與開發憲法
 ├── doterra.csv                # 📦 Agent 4: 131 款現代精油核心資料庫（建議零售價、官方容量）
 ├── indicator_cards.csv        # 📦 Agent 4: 12 款指示卡元資料
 ├── line_bot.py                # ⚙️ Agent 2: 後端 Flask Webhook 主程式進入點
@@ -277,21 +277,19 @@ doterra/
 > 3. 執行 `python -m unittest tests/test_catalog_integrity.py` 驗收法規合規性。
 
 ### Q4：網站文案與圖鑑內容是否有法規合規風險？
-> 全站文案與 131 款精油處方箋，皆已嚴格依據台灣相關法規進行合規校正：全面去除「治療、抗炎、療效、處方」等具醫療診斷暗示之用語，統一代換為 **「自然醫學調息箋」、「身心校準」、「撫慰調適」**，兼顧專業深度與法律合規。
+> 全站文案與 131 款精油資料，皆已嚴格依據《台日雙軌滾動式合規守護規範 v3.0》進行合規校正：徹底移除「名醫建議、醫師推薦、處方、治療、療效、緩解病症、改善體質」等具醫療指導或背書暗示之用語，並將傳統本草文獻統一標記為 **`『植物精油』`（`傳統文獻記載參考`）**、獨立封裝於預設收合之 **「植物文化與古籍小百科」** `<details>` 折疊區塊內（與商品規格、價格及按鈕明確隔離）；所有公開頁面頁尾亦固定渲染法定【合規聲明】。
 
-### Q5：五大 Agent 體系如何避免代碼衝突？
-> 透過 [`AGENTS.md`](AGENTS.md) 嚴格定義目錄管轄邊界（`/api/`, `/components/`, `/tests/`, `/catalog/`, `/infra/`）。每位 Agent 僅能在專屬目錄下作業，無論在多分支平行開發或 AI 協同作業時，代碼衝突率均為 0%。
+### Q5：六大 Agent 體系如何避免代碼衝突？
+> 透過 [`AGENTS.md`](AGENTS.md) 嚴格定義目錄管轄邊界（`/tests/`, `/api/`, `/components/` & `/static/`, `/catalog/`, `/infra/`, `/shortcuts/`）。每位 Agent 僅能在專屬目錄下作業，無論在多分支平行開發或 AI 協同作業時，代碼衝突率均為 0%。
 
 ---
 
 ## 🤝 8. 貢獻與授權條款 (Contributing & License)
 
-### 如何參與貢獻
-1. **Fork 本專案** 至個人 GitHub 帳號。
-2. 建立功能分支（`git checkout -b feature/amazing-feature`）。
-3. 遵循 [`AGENTS.md`](AGENTS.md) 規範進行開發，並執行語法與安全性檢查。
-4. 提交 Commit（`git commit -m 'feat: 新增特定牌陣支援'`）。
-5. 推送至分支（`git push origin feature/amazing-feature`）並發起 **Pull Request**。
+### 兩分支協作規範（`main` / `cart` 模式）
+1. **本倉庫僅維持兩條分支**：`main`（正式線）與 `test/cart-management`（即 `cart` 測試線），**嚴禁建立第三條分支**。
+2. 遵循 [`AGENTS.md`](AGENTS.md) 規範於測試分支進行開發與合規修訂，並執行 `python tests/run_all_tests.py` 與 `git diff --check`。
+3. 確認所有測試通過後，提交並推送至測試分支 `test/cart-management`（`cart`）驗證，經確認後方可透過 Pull Request 併入 `main`。
 
 ### 授權條款 (License)
 本專案採 **MIT License** 授權開源，詳細條款請參閱根目錄之 [LICENSE](LICENSE) 檔案。  
