@@ -193,13 +193,13 @@ python catalog/sync_catalog.py
 
 ```text
 doterra/
-├── .agent/                    # ⚙️ 工作區載入目錄：含 Agent 1 之 workflows/ 與 IDE 探索用 skills/ 鏡像
-├── .agents/                   # 🔗 工作區全域技能路徑註冊檔（skills.json）
+├── .agent/                    # 🔗 工作區載入目錄（workflows/ 歸 Agent 1 維護；skills/ 為 IDE 鏡像須與根目錄 skills/ 同步，禁單邊修改）
+├── .agents/                   # 🔗 工作區全域技能路徑索引檔（skills.json，僅主控／維運調整，各業務 Agent 不可擅改）
 ├── .github/workflows/         # 🛡️ Agent 1: GitHub Actions CI/CD 自動化工作流
-├── .stitch/                   # 📁 根目錄共用區: Stitch 專案中繼資料與畫面備份（已併出 DESIGN.md）
+├── .stitch/                   # 📁 根目錄共用區: Stitch 專案中繼資料與畫面備份（無獨立 DESIGN.md；僅 Agent 3／主控於同步時更新）
 ├── adapters/                  # ⚙️ Agent 2: 介面轉接層（LINE Flex Message 卡片轉譯）
 │   └── line_adapter.py
-├── agents/                    # 🔗 子代理（Subagent）技能路徑組態檔（config.json）
+├── agents/                    # 🔗 子代理技能組態檔（config.json，僅主控於代理組態異動時維護，各業務 Agent 不可擅改）
 ├── api/                       # ⚙️ Agent 2: 後端 API 藍圖模組
 │   ├── README.md              # Agent 2 守則與 API 協議
 │   ├── __init__.py            # 匯出 api_bp 藍圖
@@ -221,7 +221,7 @@ doterra/
 ├── shortcuts/                 # 📱 Agent 6: iOS 捷徑規格與 GAS 自動化目錄
 │   ├── oil_inventory_shortcut_v4.0.3.md # 精油庫存管理 iOS 捷徑架構手冊
 │   └── JIN.md                 # No.72.5 防呆版 GAS 核心腳本（geminiPrompt 採『植物精油』標籤）
-├── skills/                    # 📁 根目錄共用區: 專案單一正式技能庫（已合併清理原 scales/）
+├── skills/                    # 📁 根目錄共用區: 專案單一正式技能庫（已併入 scales/；經對應負責人與使用者確認後更新並同步至 .agent/skills/）
 ├── static/                    # 🎨 Agent 3: 正式發布靜態目錄（Vercel 部署目標）
 │   ├── index.html             # 官網首頁（含選品商城與頁尾【合規聲明】）
 │   ├── cards.html             # 12 牌陣線上抽卡主頁（含植物文化折疊小百科與頁尾【合規聲明】）
@@ -265,11 +265,12 @@ doterra/
 └── LICENSE                    # 📁 根目錄全域: 專案授權條款
 ```
 
-### 🚧 規劃中區域（Planned / Roadmap · 目前暫不建立空殼或替換圖片）
+### 🚧 規劃中區域（Planned / Pending Decisions · 完整規範詳見 [AGENTS.md](AGENTS.md)）
 
-* **`/frontend/`（React + Vite + TS 前端演進）**：保留給 Agent 3 未來元件化重構使用，目前為規劃中目錄，未開工前不建立空殼。
-* **商品圖與圖鑑卡片圖來源／版權授權核實**：在完成版權與官方授權來源確認前，維持現有本地圖檔資產，不自行替換外部圖片。
-* **首頁版面與文案節奏優化**：首頁簡易聯絡表單往下移至儀式體驗／選品區後方、精簡介面 emoji，以及購物入口用詞微調，三項列入後續規劃，目前暫維持既有結構。
+* **`/frontend/`（規劃中、尚未建立）**：保留給 Agent 3 未來演進 React + Vite + TS 元件架構使用，目前不建立空殼。
+* **商品圖與圖鑑卡片圖來源／版權授權核實**：完成版權與官方授權核實前，維持現有本地圖檔資產，不自行替換外部圖片。
+* **首頁版面與用詞微調**：首頁簡易聯絡表單往下移、精簡全站介面 emoji、購物入口用詞調整，現階段暫維持現狀。
+* **購物清單與購物車系統整體**：已完成既有元件與 `cart.html`、LINE Pay v3 Sandbox 串接架構；考量互動驗收、正式金流上線時程與入口用詞尚未定案，目前整體凍結異動、列入後續規劃追蹤。
 
 ---
 

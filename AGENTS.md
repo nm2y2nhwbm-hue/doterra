@@ -58,17 +58,30 @@
    - **嚴格守則**：專注於 iOS 捷徑規格手冊、字典設定與自動化流程，嚴禁越權跨目錄修改核心業務 API、前端切版與測試程式碼。
 
 7. **根目錄全域共用區（Shared Root Boundaries）**
-   - **保留於根目錄之專案核心檔與共用目錄**：`AGENTS.md`、`README.md`、`DESIGN.md`（單一設計準據，已併入原 `.stitch/DESIGN.md`）、`requirements.txt`、`.gitignore`、`LICENSE`、`skills/`（單一正式技能目錄，已併入並清理原 `scales/`）、`.stitch/`（Stitch 中繼資料與畫面備份，不含獨立 `DESIGN.md`）。
-   - **Agent 與技能組態目錄釐清**：
-     - `skills/`：專案單一正式技能目錄（取代並整併原 `scales/`）。
-     - `.agent/`：Antigravity IDE 工作區載入目錄，內含 Agent 1 之 `.agent/workflows/` 測試工作流及 IDE 自動探索用 `.agent/skills/` 運行時鏡像（與 `skills/` 保持同步）。
-     - `.agents/`：工作區全域技能路徑註冊檔（`.agents/skills.json`）。
-     - `agents/`：子代理（Subagent）技能路徑組態檔（`agents/config.json`）。
+   - **保留於根目錄之專案核心檔與共用目錄**：`AGENTS.md`、`README.md`、`DESIGN.md`（單一設計準據，已併入原 `.stitch/DESIGN.md`）、`requirements.txt`、`.gitignore`、`LICENSE`、`skills/`、`.stitch/`。
+   - **共用目錄用途、負責方式與修改權限（誰可以改）**：
+     - **`skills/`**：專案單一正式技能目錄（已併入並清理原 `scales/`，收錄 Stitch 設計作業流與 TW-JP v3.0 合規守護規範）。屬全域共用資產，僅可由對應規範負責人（合規規則由 Agent 1 / Agent 4 提出、設計作業流由 Agent 3 提出）或主控經使用者核准後更新，單一 Agent 不得擅自修改或刪除跨團隊技能；異動後須同步更新 `.agent/skills/` 鏡像。
+     - **`.stitch/`**：存放 Stitch MCP 專案中繼資料（`metadata.json`、`SITE.md`、`next-prompt.md`、`style-guide.json`）與畫面快照／備份（`designs/`）；原 `.stitch/DESIGN.md` 已併入根目錄 `DESIGN.md` 並維持移除。僅由 Agent 3（或主控執行 Stitch Loop 時）維護設計同步資訊，嚴禁於此重設獨立 `DESIGN.md` 或夾帶程式邏輯修改。
+     - **`.agent/`**：Antigravity IDE 工作區探索目錄。其中 `.agent/workflows/` 專屬 **Agent 1** 維護測試工作流；`.agent/skills/` 為 IDE 自動載入用鏡像（與根目錄 `skills/` 一致），非個別 Agent 私有區，禁止只改鏡像未同步 `skills/`。
+     - **`.agents/`**：工作區全域技能路徑索引檔（`.agents/skills.json`），僅於技能搜尋環境異動時由主控或維運調整，各業務 Agent 不可擅改。
+     - **`agents/`**：子代理（Subagent）技能載入組態檔（`agents/config.json`），僅於子代理權限／路徑調整時由主控維護，各業務 Agent 不可擅改。
    - **防呆鐵律**：資料母體 `doterra.csv`、`indicator_cards.csv` 與後端進入點 `line_bot.py` 維持現有根目錄路徑參照，嚴禁搬移破壞 Production 行為。
-   - **規劃中區域（目前暫不異動或建立實碼）**：
-     - `/frontend/`（React 前端演進預留目錄，目前標明為「功能／規劃中」，不建立空殼）。
-     - 商品圖與圖鑑卡片圖來源／版權確認（未確認前不自行替換外部圖片）。
-     - 首頁簡易聯絡表單往下移、精簡全站介面 emoji、購物入口用詞調整（三項列入後續規劃，暫維持現狀）。
+
+
+## 規劃中區域（Planned / Pending Decisions · 目前暫不異動實碼）
+
+以下項目已納入正式規劃，在未獲得明確啟動指示或條件確認前，**各 Agent 不得自行建立實碼、空殼或替換現有流程**：
+
+1. **`/frontend/` 前端現代化目錄（尚未建立）**：
+   - 保留給 Agent 3 未來導入 React + Vite + TypeScript 元件化架構（`<CartDrawer />`、`<OracleModal />`、`<OilCard />`、`<BookingForm />`、`<AdminPortal />`），目前標明為「規劃中、尚未建立」，嚴禁先建空殼目錄。
+2. **商品圖與圖鑑卡片圖來源／版權授權核實**：
+   - 目前沿用既有本地圖檔（`static/images/`）；未確認版權與官方授權來源前，嚴禁自行替換外部圖片。
+3. **首頁版面節奏與用詞微調**：
+   - 包含「首頁簡易聯絡表單（`#quick-lead`）往下移」、「精簡全站介面 emoji」、「購物入口用詞調整」三項，現階段維持現狀，待後續整體版面排期時一併執行。
+4. **購物清單與購物車系統整體**：
+   - **現況**：已存在 `components/cart/cart.js`、`components/cart/cart.css`、`static/cart.js`、`static/cart.css`、`static/cart.html`（含 `6e91ba3` 既已併入之 `is-cart-page` 隱藏重複浮動按鈕與空清單 CTA 樣式），並對接 `/api/payments/create`（LINE Pay v3 Sandbox）與 `booking.html` 參數帶入。
+   - **已知問題**：電腦版與窄版手機端之跨視窗互動（抽屜開合、加入清單 Toast 回饋、LINE Pay 過渡層、空清單與滿車導轉）尚待完整實機驗收；LINE Pay 仍運作於 Sandbox 沙盒測試模式（`LINE_PAY_STAGE=true`）；購物入口用詞（「加入清單／調息購物清單／購物車管理」）與多頁購買動線尚未最終統一。
+   - **待決事項**：待決定是否保留全頁 `cart.html` 管理面板或簡化購買路徑、確認 LINE Pay 正式特店上線時程與無障礙細部互動規格後再排程調整；**現階段凍結異動，不修改購物清單、購物車、浮動購物車、空清單狀態、加入清單、LINE Pay 結帳與購物車管理面板**。
 
 
 ## 專案目標與正式環境
