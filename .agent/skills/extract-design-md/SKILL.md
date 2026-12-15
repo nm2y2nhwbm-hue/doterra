@@ -272,8 +272,7 @@ Synthesize the extraction into actionable prompts for Stitch:
 ### Phase 3: Write the DESIGN.md
 
 Assemble everything into the standard DESIGN.md format. Place it at
-`.stitch/DESIGN.md` in the project directory (create the `.stitch/` directory
-if it doesn't exist).
+`DESIGN.md` in the repository root directory.
 
 > [!IMPORTANT]
 > You **MUST** include the YAML frontmatter at the top of the file with `name` and `colors` mapping, exactly as shown in the example at [examples/DESIGN.md](examples/DESIGN.md). This structured data is required for other skills to parse the design system.

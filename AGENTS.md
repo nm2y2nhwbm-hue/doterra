@@ -30,12 +30,12 @@
    - **職責**：Flask API 端點（`/health`, `/api/oils`, `/api/indicators`, `/api/draws`, `/api/payments/create`）、LINE Webhook 簽章校驗與防回音分發、Supabase RPC 安全互動、安全 Token 防刷指紋與後端金流訂單持久化。
    - **嚴格守則**：專注後端邏輯與後端目錄，**嚴禁修改前端 UI 元件 (`/components/`)、靜態切版 (`/static/`) 與測試 (`/tests/`)**。
 
-3. **Agent 3 → `/components/`、`/static/`、`/frontend/`（前端切版工程師，安全美學與 React 元件現代化）**
-   - **專屬負責目錄**：`/components/`、`/static/` 與現代化 React 原始碼目錄 (`/frontend/`)。
+3. **Agent 3 → `/components/`、`/static/`（`/frontend/` 為規劃中目錄，目前暫不建立無效空殼）**
+   - **專屬負責目錄**：`/components/`、`/static/`；`/frontend/` 目前列為「功能／規劃中」目錄，尚未建立實碼。
    - **職責**：
      - 對接已通過 Agent 1 驗收與 Agent 2 實作之穩定 API。
-     - 維護現有日式美學 UI 元件（購物車 Cart Drawer、調息選品卡片、精油圖鑑彈窗、導覽列）、HTML5 頁面切版與 CSS 和色樣式表。
-     - **React (Vite + React + TypeScript) 架構演進**：對標林鼎淵（Dean）示範專案，推動元件化現代架構（`<CartDrawer />`、`<OracleModal />`、`<OilCard />`、`<BookingForm />`、`<AdminPortal />`），導入宣告式狀態管理取代手動 DOM 同步。
+     - 維護現有日式美學 UI 元件（購物車 Cart Drawer、調息選品卡片、精油圖鑑彈窗、導覽列）、HTML5 頁面切版與 `DESIGN.md` 配色字體規範。
+     - **React 架構演進（規劃中）**：未來演進至 `/frontend/` 時，規劃採用元件化現代架構（`<CartDrawer />`、`<OracleModal />`、`<OilCard />`、`<BookingForm />`、`<AdminPortal />`），目前嚴禁先建立空殼目錄。
      - 全站 XSS `escapeHtml` 實體轉義防護與前端資料合約收斂。
    - **嚴格守則**：不修改後端伺服器邏輯 (`/api/`)、自動化測試 (`/tests/`) 與商品定價母體 (`/catalog/`)。
 
@@ -46,7 +46,7 @@
 
 5. **Agent 5 → `/infra/`、`/supabase/`（維運與金流工程師，雲端基建與邊緣安全）**
    - **專屬負責目錄**：`/infra/` 與 `/supabase/`。
-   - **職責**：自訂獨立品牌頂級網域 DNS 解析配置、Vercel 邊緣 CDN 與 Render 伺服器規格、第三方線上金流閘道器（綠界 ECPay / LINE Pay）架構規格、Supabase RLS 與憑證安全管理、外部 Ingress 活躍保溫探測。
+   - **職責**：自訂獨立品牌頂級網域 DNS 解析配置、Vercel 邊緣 CDN 與 Render 伺服器規格、LINE Pay v3 Sandbox 金流閘道器架構規格（綠界 ECPay 已封存）、Supabase RLS 與憑證安全管理、外部 Ingress 活躍保溫探測。
    - **嚴格守則**：不修改核心業務 API 與前端樣式，任何金流密鑰嚴禁硬編碼。
 
 6. **Agent 6 → `/shortcuts/`（iOS 捷徑與自動化工程師 · Shortcut & Automation Agent）**
@@ -58,8 +58,17 @@
    - **嚴格守則**：專注於 iOS 捷徑規格手冊、字典設定與自動化流程，嚴禁越權跨目錄修改核心業務 API、前端切版與測試程式碼。
 
 7. **根目錄全域共用區（Shared Root Boundaries）**
-   - **保留於根目錄之專案核心檔**：`AGENTS.md`、`README.md`、`requirements.txt`、`.gitignore`、`LICENSE`。
+   - **保留於根目錄之專案核心檔與共用目錄**：`AGENTS.md`、`README.md`、`DESIGN.md`（單一設計準據，已併入原 `.stitch/DESIGN.md`）、`requirements.txt`、`.gitignore`、`LICENSE`、`skills/`（單一正式技能目錄，已併入並清理原 `scales/`）、`.stitch/`（Stitch 中繼資料與畫面備份，不含獨立 `DESIGN.md`）。
+   - **Agent 與技能組態目錄釐清**：
+     - `skills/`：專案單一正式技能目錄（取代並整併原 `scales/`）。
+     - `.agent/`：Antigravity IDE 工作區載入目錄，內含 Agent 1 之 `.agent/workflows/` 測試工作流及 IDE 自動探索用 `.agent/skills/` 運行時鏡像（與 `skills/` 保持同步）。
+     - `.agents/`：工作區全域技能路徑註冊檔（`.agents/skills.json`）。
+     - `agents/`：子代理（Subagent）技能路徑組態檔（`agents/config.json`）。
    - **防呆鐵律**：資料母體 `doterra.csv`、`indicator_cards.csv` 與後端進入點 `line_bot.py` 維持現有根目錄路徑參照，嚴禁搬移破壞 Production 行為。
+   - **規劃中區域（目前暫不異動或建立實碼）**：
+     - `/frontend/`（React 前端演進預留目錄，目前標明為「功能／規劃中」，不建立空殼）。
+     - 商品圖與圖鑑卡片圖來源／版權確認（未確認前不自行替換外部圖片）。
+     - 首頁簡易聯絡表單往下移、精簡全站介面 emoji、購物入口用詞調整（三項列入後續規劃，暫維持現狀）。
 
 
 ## 專案目標與正式環境
