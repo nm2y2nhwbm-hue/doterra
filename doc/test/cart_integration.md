@@ -29,3 +29,9 @@ description: 測試案例規格 - 購物車與預約結帳系統整合 (cart_int
 ## [x] 【空車防呆】購物車為空時禁用結帳按鈕
 **範例輸入**：清空購物車
 **期待輸出**：結帳按鈕套用 disabled 樣式，防止空單送出。
+
+---
+
+## [x] 【金流跳轉】購物車依目前來源自動解析本機或 Render 金流端點並發起 LINE Pay Sandbox 結帳
+**範例輸入**：分別於 `127.0.0.1:5000` 與 `doterra-two.vercel.app` 來源呼叫 `resolvePaymentEndpoints()` 及 `checkoutWithLinePay()`
+**期待輸出**：本機端依序探測本機 Flask、線上端指向 `https://doterra-73pv.onrender.com/api/payments/create`，並以 `provider: 'linepay'` 發起結帳請求。

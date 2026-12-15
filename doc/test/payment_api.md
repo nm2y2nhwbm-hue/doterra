@@ -59,3 +59,9 @@ description: 測試案例規格 - 第三方金流與防偽驗簽 (payment_api)
 ## [x] 【冪等防護】測試 LINE Pay 扣款確認重複通知之冪等性防護
 **範例輸入**：已完成付款的訂單再次收到 Confirm 通知
 **期待輸出**：回傳已付款成功，不重複扣款且不報錯。
+
+---
+
+## [x] 【安全跳轉】測試 LINE Pay Confirm 回調之白名單前端來源驗證（防範 Open Redirect）
+**範例輸入**：分別傳入合法本機來源（`http://127.0.0.1:5000`）與惡意外部網域（`https://evil.example.com`）作為 `frontend_origin`
+**期待輸出**：本機白名單來源可正確 302 導回本機 `booking.html`，外部不明網域一律強制退回正式站 `https://doterra-two.vercel.app/booking.html`。

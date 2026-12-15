@@ -43,6 +43,48 @@
     document.getElementById('f-note').value = noteParam;
   }
 
+  function initPaymentStatusBanner() {
+    const banner = document.getElementById('payment-status-banner');
+    if (!banner) return;
+    const paymentStatus = (params.get('payment') || '').toLowerCase();
+    const orderId = params.get('order_id') || '';
+    const paymentError = params.get('error') || '';
+
+    if (paymentStatus === 'success') {
+      try {
+        localStorage.removeItem('modern_oil_cart');
+        sessionStorage.removeItem('modern_oil_pending_order');
+        window.dispatchEvent(new CustomEvent('cart:updated', { detail: { items: [] } }));
+      } catch (e) {}
+
+      banner.style.display = 'flex';
+      banner.style.borderColor = 'rgba(6, 199, 85, 0.45)';
+      banner.innerHTML = `
+        <div class="ep-label" style="color:#058A3C;">🟢 LINE Pay 結帳授權完成</div>
+        ${orderId ? `<div class="ep-code">${escapeHtml(orderId)}</div>` : ''}
+        <div class="ep-desc">感謝您的調息選品，系統已同步完成訂單確認。若需預約專屬芳療師一對一體驗，可繼續填寫下方表單。</div>
+      `;
+
+      const concernInput = document.getElementById('f-concern');
+      if (concernInput && !concernInput.value) {
+        concernInput.value = '購買調息禮盒（已完成 LINE Pay 付款）';
+      }
+      const noteInput = document.getElementById('f-note');
+      if (noteInput && !noteInput.value && orderId) {
+        noteInput.value = `LINE Pay 訂單編號：${orderId}`;
+      }
+    } else if (paymentStatus === 'failed') {
+      banner.style.display = 'flex';
+      banner.style.borderColor = 'rgba(186, 26, 26, 0.35)';
+      banner.innerHTML = `
+        <div class="ep-label" style="color:#9B1C1C;">LINE Pay 付款授權未完成</div>
+        <div class="ep-desc">${escapeHtml(paymentError || '付款未完成，您的調息選品仍妥善保留於清單中，可隨時重新嘗試結帳。')}</div>
+      `;
+    }
+  }
+
+  initPaymentStatusBanner();
+
   // 日式調息逸品奉呈卡 (Cart Summary Banner)
   const cartBanner = document.getElementById('cart-summary-banner');
   const cartCountEl = document.getElementById('csb-item-count');

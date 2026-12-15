@@ -209,6 +209,45 @@ class TestPaymentApi(unittest.TestCase):
         self.assertEqual(len(mac1), 64)
         self.assertEqual(mac1, mac1.upper())
 
+    def test_linepay_redirect_origin_allowlist_security(self):
+        """測試 LINE Pay Confirm 回調來源白名單驗證：允許本機預覽來源，拒絕開放重定向"""
+        local_origin = "http://127.0.0.1:5000"
+        create_res = self.app.post('/api/payments/create', json={
+            "customer": {"name": "本機測試貴賓", "phone": "0912-000-111"},
+            "items": [{"id": "SET-MIRROR-01", "qty": 1}],
+            "provider": "linepay",
+            "frontend_origin": local_origin,
+        })
+        self.assertEqual(create_res.status_code, 201)
+        order_data = json.loads(create_res.data)
+        self.assertIn("is_mock", order_data["payment"])
+        self.assertIn("confirm_url", order_data["payment"])
+        self.assertIn("frontend_origin=http%3A%2F%2F127.0.0.1%3A5000", order_data["payment"]["confirm_url"])
+
+        order_id = order_data["order_id"]
+        tx_id = order_data["transaction_id"]
+        amount = order_data["amount"]
+
+        # 1. 合法本機來源應 302 導回本機 booking.html
+        res_local = self.app.get(
+            f"/api/payments/linepay/confirm?transactionId={tx_id}&orderId={order_id}&amount={amount}&frontend_origin={local_origin}"
+        )
+        self.assertEqual(res_local.status_code, 302)
+        self.assertTrue(
+            res_local.headers["Location"].startswith(f"{local_origin}/booking.html?payment=success&order_id={order_id}"),
+            f"未如預期導回本機來源: {res_local.headers.get('Location')}"
+        )
+
+        # 2. 不明外部網域必須被白名單攔截並強制導回正式站
+        res_evil = self.app.get(
+            f"/api/payments/linepay/confirm?transactionId={tx_id}&orderId={order_id}&amount={amount}&frontend_origin=https://evil.example.com"
+        )
+        self.assertEqual(res_evil.status_code, 302)
+        self.assertTrue(
+            res_evil.headers["Location"].startswith("https://doterra-two.vercel.app/booking.html?payment=success"),
+            f"外部網域未被攔截: {res_evil.headers.get('Location')}"
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

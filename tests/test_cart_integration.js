@@ -142,4 +142,69 @@ assert.equal(Cart.getTotal(), 0);
 assert.equal(Cart.getItems().length, 0);
 console.log(' - 3. 購物車重設歸零防呆驗證: PASS');
 
-console.log('✅ [Agent 3] 購物車與預約結帳系統整合測試 100% 通過！');
+// 測試案例 4: 驗證本機 / 線上 LINE Pay Sandbox 端點自動解析與結帳請求合約
+async function testLinePayEndpointAndCheckout() {
+  windowMock.location = {
+    protocol: 'http:',
+    hostname: '127.0.0.1',
+    origin: 'http://127.0.0.1:5000',
+    href: 'http://127.0.0.1:5000/cart.html'
+  };
+  const localEndpoints = Cart.resolvePaymentEndpoints();
+  assert.equal(localEndpoints[0], 'http://127.0.0.1:5000/api/payments/create');
+  assert.ok(localEndpoints.includes('http://127.0.0.1:5001/api/payments/create'));
+
+  windowMock.location = {
+    protocol: 'https:',
+    hostname: 'doterra-two.vercel.app',
+    origin: 'https://doterra-two.vercel.app',
+    href: 'https://doterra-two.vercel.app/cart.html'
+  };
+  const prodEndpoints = Array.from(Cart.resolvePaymentEndpoints());
+  assert.deepEqual(prodEndpoints, ['https://doterra-73pv.onrender.com/api/payments/create']);
+
+  // 模擬於本機預覽發起 LINE Pay Sandbox 結帳（5000 為靜態站回 501，自動切換至 5001 Flask）
+  windowMock.location = {
+    protocol: 'http:',
+    hostname: '127.0.0.1',
+    origin: 'http://127.0.0.1:5000',
+    href: 'http://127.0.0.1:5000/cart.html'
+  };
+  const fetchedCalls = [];
+  windowMock.fetch = async (url, opts) => {
+    fetchedCalls.push({ url, opts });
+    if (url.startsWith('http://127.0.0.1:5000')) {
+      return { ok: false, status: 501 };
+    }
+    return {
+      ok: true,
+      status: 201,
+      json: async () => ({
+        success: true,
+        order_id: 'SHIZUKU-TEST-001',
+        amount: 1845,
+        payment: {
+          action_url: 'https://sandbox-web-pay.line.me/web/payment/auth?transactionReserveId=SIM_TEST',
+          confirm_url: 'http://127.0.0.1:5001/api/payments/linepay/confirm?orderId=SHIZUKU-TEST-001',
+          is_mock: true
+        }
+      })
+    };
+  };
+
+  Cart.add({ id: 'SET-MIRROR-01', name: '【鏡子】當下覺察調息禮盒', price: 1845 }, 1);
+  const ok = await Cart.checkoutWithLinePay({ note: '整合測試結帳' });
+  assert.equal(ok, true, 'LINE Pay 沙盒發起應成功回傳 true');
+  assert.equal(fetchedCalls.length, 2, '本機靜態站回 501 後應自動 fallback 至本機 Flask 端點');
+  const sentBody = JSON.parse(fetchedCalls[1].opts.body);
+  assert.equal(sentBody.provider, 'linepay');
+  assert.equal(sentBody.frontend_origin, 'http://127.0.0.1:5000');
+  assert.equal(sentBody.items[0].id, 'SET-MIRROR-01');
+  console.log(' - 4. LINE Pay Sandbox 端點偵測與結帳合約驗證: PASS');
+  console.log('✅ [Agent 3] 購物車與預約結帳系統整合測試 100% 通過！');
+}
+
+testLinePayEndpointAndCheckout().catch(err => {
+  console.error(err);
+  process.exit(1);
+});

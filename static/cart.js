@@ -134,26 +134,167 @@
     }
   }
 
+  const RENDER_API_BASE = 'https://doterra-73pv.onrender.com';
+
+  function isLocalHostname(hostname) {
+    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+  }
+
+  function resolvePaymentEndpoints() {
+    const customBase = (typeof window !== 'undefined' && window.MODERN_OIL_API_BASE)
+      ? String(window.MODERN_OIL_API_BASE).replace(/\/+$/, '')
+      : '';
+    if (customBase) {
+      return [`${customBase}/api/payments/create`];
+    }
+
+    const loc = (typeof window !== 'undefined' && window.location) ? window.location : {};
+    const protocol = loc.protocol || '';
+    const hostname = loc.hostname || '';
+    const origin = loc.origin || '';
+
+    if (protocol === 'file:') {
+      return ['http://127.0.0.1:5000/api/payments/create', 'http://127.0.0.1:5001/api/payments/create'];
+    }
+
+    if (isLocalHostname(hostname)) {
+      const candidates = [];
+      if (origin && origin !== 'null') {
+        candidates.push(`${origin}/api/payments/create`);
+      }
+      const hostPrefix = `http://${hostname}`;
+      ['5000', '5001'].forEach(port => {
+        const url = `${hostPrefix}:${port}/api/payments/create`;
+        if (!candidates.includes(url)) candidates.push(url);
+      });
+      return candidates;
+    }
+
+    if (origin === RENDER_API_BASE) {
+      return ['/api/payments/create'];
+    }
+    return [`${RENDER_API_BASE}/api/payments/create`];
+  }
+
+  function buildLinePayPayload(items, options) {
+    const loc = (typeof window !== 'undefined' && window.location) ? window.location : {};
+    const origin = (loc.origin && loc.origin !== 'null' && /^https?:\/\//i.test(loc.origin)) ? loc.origin : '';
+    const cancelUrl = (loc.href && /^https?:\/\//i.test(loc.href)) ? loc.href : '';
+
+    return {
+      customer: {
+        name: '線上貴賓',
+        phone: '0900-000-000',
+        note: (options && options.note) || '由官方購物車 LINE Pay 發起'
+      },
+      items: items.map(i => ({
+        id: i.id,
+        name: i.name,
+        qty: i.qty,
+        price: i.price
+      })),
+      provider: 'linepay',
+      frontend_origin: origin || undefined,
+      client_back_url: cancelUrl || undefined
+    };
+  }
+
+  async function postCreatePayment(payload) {
+    const fetchFn = (typeof window !== 'undefined' && typeof window.fetch === 'function')
+      ? window.fetch.bind(window)
+      : (typeof fetch === 'function' ? fetch : null);
+    if (!fetchFn) {
+      throw new Error('NO_FETCH');
+    }
+
+    const endpoints = resolvePaymentEndpoints();
+    let lastError = null;
+
+    for (const endpoint of endpoints) {
+      try {
+        const res = await fetchFn(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        // 本地靜態伺服器 (http.server) 對 POST 會回 404 或 501，自動嘗試下一個本地 Flask 候選端點
+        if (res.status === 404 || res.status === 501) {
+          lastError = new Error(`HTTP ${res.status} at ${endpoint}`);
+          continue;
+        }
+
+        const data = await res.json();
+        return { ok: res.ok, data };
+      } catch (err) {
+        lastError = err;
+      }
+    }
+
+    throw lastError || new Error('PAYMENT_ENDPOINT_UNREACHABLE');
+  }
+
   // LINE Pay 日式款待過渡畫面（Hospitality Transition Screen）
+  function getLoadingModalMarkup() {
+    return `
+      <div class="linepay-transition-spinner"></div>
+      <div class="linepay-transition-brand">MODERN OIL ORACLE</div>
+      <div class="linepay-transition-title">正在為您連線至 LINE Pay 安全收銀台</div>
+      <div class="linepay-transition-subtitle">LINE Pay 官方安全傳輸加密 ‧ 為您妥善保存選品</div>
+      <div class="linepay-transition-badge">🟢 [LINE Pay Sandbox 測試沙盒環境]</div>
+    `;
+  }
+
   function showTransitionScreen() {
     let screen = document.getElementById('linepay-transition-screen');
     if (!screen) {
       screen = document.createElement('div');
       screen.id = 'linepay-transition-screen';
       screen.className = 'linepay-transition-overlay';
-      screen.innerHTML = `
-        <div class="linepay-transition-modal">
-          <div class="linepay-transition-spinner"></div>
-          <div class="linepay-transition-brand">MODERN OIL ORACLE</div>
-          <div class="linepay-transition-title">正在為您連線至 LINE Pay 安全收銀台</div>
-          <div class="linepay-transition-subtitle">LINE Pay 官方安全傳輸加密 ‧ 為您妥善保存選品</div>
-          <div class="linepay-transition-badge">🟢 [LINE Pay Sandbox 測試沙盒環境]</div>
-        </div>
-      `;
+      screen.innerHTML = `<div class="linepay-transition-modal">${getLoadingModalMarkup()}</div>`;
       document.body.appendChild(screen);
+    } else {
+      const modal = screen.querySelector('.linepay-transition-modal');
+      if (modal) modal.innerHTML = getLoadingModalMarkup();
     }
     screen.classList.add('active');
     console.log('[LINE Pay Sandbox 測試沙盒環境] 正在連線至 LINE Pay 安全收銀台...');
+  }
+
+  function showMockSandboxModal(data) {
+    const screen = document.getElementById('linepay-transition-screen');
+    if (!screen) return;
+    const modal = screen.querySelector('.linepay-transition-modal');
+    if (!modal) return;
+
+    const payment = data.payment || {};
+    const confirmUrl = sanitizeUrl(payment.confirm_url || payment.action_url);
+    const sandboxUrl = sanitizeUrl(payment.action_url);
+    const safeOrderId = escapeHtml(data.order_id || '');
+    const amountText = Number(data.amount || 0).toLocaleString();
+
+    modal.innerHTML = `
+      <div class="linepay-transition-brand">MODERN OIL ORACLE</div>
+      <div class="linepay-transition-badge">🟢 [LINE Pay Sandbox 模擬沙盒環境]</div>
+      <div class="linepay-transition-title" style="margin-top:14px;">已建立 LINE Pay 沙盒測試訂單</div>
+      <div class="linepay-transition-subtitle">
+        訂單編號：<strong>${safeOrderId}</strong><br>
+        應付總額：<strong>NT$ ${amountText}</strong><br>
+        <span style="font-size:0.78rem;opacity:0.85;">本機未配置真實 LINE Pay 特店密鑰，可先模擬授權完成確認扣款流程，或檢視產生的沙盒授權網址。</span>
+      </div>
+      <div class="linepay-transition-actions">
+        <a href="${confirmUrl}" class="linepay-mock-primary" id="linepay-mock-confirm-btn">🟢 模擬 LINE Pay 授權完成（Confirm）</a>
+        <a href="${sandboxUrl}" target="_blank" rel="noopener noreferrer" class="linepay-mock-secondary">開啟 LINE Pay Sandbox 網址 ↗</a>
+        <button type="button" class="linepay-mock-cancel" id="linepay-mock-cancel-btn">返回繼續挑選</button>
+      </div>
+    `;
+    const cancelBtn = modal.querySelector('#linepay-mock-cancel-btn');
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', hideTransitionScreen);
+    }
   }
 
   function hideTransitionScreen() {
@@ -161,6 +302,53 @@
     if (screen) {
       screen.classList.remove('active');
     }
+  }
+
+  function checkoutWithLinePay(options = {}) {
+    const items = CartStore.get();
+    if (!items || items.length === 0) return Promise.resolve(false);
+
+    const loc = (typeof window !== 'undefined' && window.location) ? window.location : null;
+    const fallbackHref = (options && options.fallbackHref) || (checkoutBtn && checkoutBtn.href) || 'booking.html';
+
+    showTransitionScreen();
+    const payload = buildLinePayPayload(items, options);
+
+    return postCreatePayment(payload)
+      .then(({ data }) => {
+        if (data && data.success && data.payment && data.payment.action_url) {
+          try {
+            if (typeof sessionStorage !== 'undefined') {
+              sessionStorage.setItem('modern_oil_pending_order', JSON.stringify({
+                order_id: data.order_id,
+                amount: data.amount,
+                created_at: new Date().toISOString()
+              }));
+            }
+          } catch (e) {}
+
+          if (data.payment.is_mock && data.payment.confirm_url) {
+            setTimeout(() => showMockSandboxModal(data), 650);
+          } else {
+            setTimeout(() => {
+              if (loc) loc.href = data.payment.action_url;
+            }, 900); // 800ms ~ 1200ms 日式款待呼吸感
+          }
+          return true;
+        }
+
+        hideTransitionScreen();
+        if (typeof alert === 'function') {
+          alert((data && data.message) || '連線 LINE Pay 收銀台未竟，請稍候重試');
+        }
+        return false;
+      })
+      .catch(err => {
+        console.error('[Cart LINE Pay] 連線異常', err);
+        hideTransitionScreen();
+        if (loc) loc.href = fallbackHref;
+        return false;
+      });
   }
 
   function initUI() {
@@ -248,47 +436,13 @@
       if (!items || items.length === 0) return;
 
       // 若在 Node 測試環境或無 fetch 支援時，維持原生 href 行為
-      if (typeof window.fetch !== 'function') return;
+      const hasFetch = (typeof window !== 'undefined' && typeof window.fetch === 'function') || typeof fetch === 'function';
+      if (!hasFetch) return;
 
       e.preventDefault();
-      showTransitionScreen();
-
-      fetch('/api/payments/create', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          customer: {
-            name: '線上貴賓',
-            phone: '0900-000-000',
-            note: '由官方購物車 LINE Pay 發起'
-          },
-          items: items.map(i => ({
-            id: i.id,
-            name: i.name,
-            qty: i.qty,
-            price: i.price
-          })),
-          provider: 'linepay'
-        })
-      })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success && data.payment && data.payment.action_url) {
-          setTimeout(() => {
-            window.location.href = data.payment.action_url;
-          }, 900); // 800ms ~ 1200ms 日式款待呼吸感
-        } else {
-          hideTransitionScreen();
-          alert(data.message || '連線 LINE Pay 收銀台未竟，請稍候重試');
-        }
-      })
-      .catch(err => {
-        console.error('[Cart LINE Pay] 連線異常', err);
-        hideTransitionScreen();
-        window.location.href = checkoutBtn.href;
+      checkoutWithLinePay({
+        note: '由官方購物車抽屜 LINE Pay 發起',
+        fallbackHref: checkoutBtn.href
       });
     });
 
@@ -474,7 +628,9 @@
     close: closeDrawer,
     getItems: () => CartStore.get(),
     getCount: () => CartStore.count(),
-    getTotal: () => CartStore.total()
+    getTotal: () => CartStore.total(),
+    resolvePaymentEndpoints: resolvePaymentEndpoints,
+    checkoutWithLinePay: checkoutWithLinePay
   };
 
   // 全域監聽「加入購物車」按鈕點擊：任何帶有 data-cart-item 屬性的按鈕
