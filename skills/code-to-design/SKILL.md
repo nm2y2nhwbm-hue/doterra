@@ -53,7 +53,7 @@ Delegate to the `extract-design-md` skill to analyze the project's source files
 [skills/extract-design-md/SKILL.md](../extract-design-md/SKILL.md) for the
 full analysis workflow.
 
-Write `DESIGN.md` at the repository root following the `extract-design-md` skill's output
+Write `.stitch/DESIGN.md` following the `extract-design-md` skill's output
 structure.
 
 #### 4. Upload DESIGN.md and Create Design System in Stitch

@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#355343">
 <link rel="icon" href="favicon.png?v=3" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=22">
-<link rel="stylesheet" href="cart.css?v=2">
+<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="cart.css?v=1">
 <link rel="stylesheet" href="fonts.css?v=1" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="fonts.css?v=1"></noscript>
 <style>
@@ -385,30 +385,9 @@
     color: #888;
     margin-bottom: 24px;
   }
-  .btn-empty-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #355343;
-    color: #fdfcf7;
-    padding: 12px 28px;
-    border-radius: 9999px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    border: 1px solid rgba(197, 160, 89, 0.45);
-    box-shadow: 0 4px 16px rgba(53, 83, 67, 0.22);
-    transition: all 0.25s ease;
-  }
-  .btn-empty-cta:hover {
-    background: #253b2f;
-    color: #fdfcf7;
-    transform: translateY(-2px);
-  }
 </style>
 </head>
-<body class="has-fixed-nav is-cart-page">
+<body class="has-fixed-nav">
 
 <!-- 頂部日式款待導覽列 -->
 <header class="site-nav">
@@ -418,15 +397,12 @@
       <span>雫之洞悉 · 返魂堂</span>
     </a>
     <nav class="site-nav-links">
-      <a href="index.html">首頁</a>
       <a href="cards.html">線上抽牌</a>
       <a href="oils.html">精油圖鑑</a>
       <a href="index.html#shop">調息選品</a>
-      <a href="cart.html" class="active" aria-current="page">購物車管理</a>
+      <a href="index.html#gift">貴賓禮盒</a>
+      <a href="cart.html" class="active">購物車管理</a>
     </nav>
-    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-      <button class="site-nav-cta" type="button" onclick="location.href='booking.html'">立即預約</button>
-    </div>
   </div>
 </header>
 
@@ -493,8 +469,8 @@
         <div class="cart-empty-drop">💧</div>
         <h3 class="cart-empty-title">購物車目前靜寂如初</h3>
         <p class="cart-empty-text">您尚未加入任何調息精油或心靈禮盒，停下腳步，讓香氣引領您。</p>
-        <a href="oils.html" class="btn-empty-cta">
-          前往精油圖鑑選品 →
+        <a href="oils.html" class="button button-primary" style="display: inline-block;">
+          前往精油圖鑑選品
         </a>
       </div>
     </div>

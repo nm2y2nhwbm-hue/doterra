@@ -32,8 +32,7 @@
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
-html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 16px);}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   font-family:var(--font-family-base); letter-spacing:.045em; line-height:1.9;
   background:radial-gradient(ellipse at top,#FAF6EC 0%,var(--paper) 55%,var(--paper-deep) 100%);
@@ -162,7 +161,8 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 var(
   100%{ transform: scale(1) rotateY(0deg); filter: brightness(1); }
 }
 .fan-card.revealed img{
-  width:100%; height:72%; object-fit:contain; background:var(--paper-light); border-radius:9px 9px 0 0;
+  width:100%; height:72%; object-fit:cover; border-radius:9px 9px 0 0;
+  transform:scale(1.35); transform-origin:center;
 }
 .fan-card.revealed .mini-cap{font-size:8px;text-align:center;color:var(--forest-deep);padding:2px 2px;line-height:1.2;overflow:hidden;}
 .fan-card.dimmed{ opacity:.28; pointer-events:none; }
@@ -181,15 +181,6 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 var(
   white-space:nowrap;
 }
 .site-nav-links a:hover{ color:var(--forest-deep); }
-.site-nav-links a.is-active,
-.site-nav-links a.active{
-  color:#355343; font-weight:700; border-bottom:2px solid #c5a059; padding-bottom:2px;
-}
-a.site-nav-cta,
-.site-nav-cta{
-  color:#fff; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;
-}
-a.site-nav-cta:hover{ color:#fff; }
 
 .home-hero{
   width:100%; max-width:var(--content-max); margin:0 auto;
@@ -324,10 +315,10 @@ a.site-nav-cta:hover{ color:#fff; }
   background:var(--paper); border-radius:18px; box-shadow:0 20px 50px rgba(0,0,0,.3);
   display:flex; flex-wrap:wrap; position:relative;
 }
-.insight-modal-img{ flex:1 1 300px; min-width:0; background:var(--paper-deep); display:flex; align-items:center; justify-content:center; }
-.insight-modal-img img{ width:100%; aspect-ratio:4/3; object-fit:contain; display:block; }
+.insight-modal-img{ flex:1 1 300px; min-width:0; }
+.insight-modal-img img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
 @media (min-width:601px){
-  .insight-modal-img img{ width:100%; aspect-ratio:4/3; height:auto; max-height:100%; object-fit:contain; }
+  .insight-modal-img img{ height:100%; aspect-ratio:auto; min-height:300px; }
 }
 .insight-modal-body{ flex:1 1 340px; min-width:0; padding:30px 30px 26px; }
 .insight-modal-close{
@@ -946,13 +937,7 @@ a.site-nav-cta:hover{ color:#fff; }
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 36px 20px calc(92px + env(safe-area-inset-bottom, 0px));
-}
-.footer-copyright {
-  font-size: 11px;
-  color: var(--sage);
-  margin: 2px 0 0;
-  letter-spacing: 0.04em;
+  padding: 36px 20px 28px;
 }
 .footer-logo {
   width: 140px;
@@ -988,7 +973,7 @@ a.site-nav-cta:hover{ color:#fff; }
 
 
 
-/* ========== 精油圖鑑彈窗 (Insight Modal) 樣式 ========== */
+/* ========== 日式自然醫學調息箋 (Insight Modal) 樣式 ========== */
 .seal-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
 .seal-pill {
   font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 12px;

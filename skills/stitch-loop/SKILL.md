@@ -26,7 +26,7 @@ The Build Loop pattern enables continuous, autonomous website development throug
 **Required:**
 - Access to the Stitch MCP Server
 - A Stitch project (existing or will be created)
-- A `DESIGN.md` file (generate one using the `design-md` skill if needed)
+- A `.stitch/DESIGN.md` file (generate one using the `design-md` skill if needed)
 - A `.stitch/SITE.md` file documenting the site vision and roadmap
 
 **Optional:**
@@ -43,7 +43,7 @@ page: about
 A page describing how jules.top tracking works.
 
 **DESIGN SYSTEM (REQUIRED):**
-[Copy from DESIGN.md Section 6]
+[Copy from .stitch/DESIGN.md Section 6]
 
 **Page Structure:**
 1. Header with navigation
@@ -53,7 +53,7 @@ A page describing how jules.top tracking works.
 
 **Critical rules:**
 - The `page` field in YAML frontmatter determines the output filename
-- The prompt content must include the design system block from `DESIGN.md`
+- The prompt content must include the design system block from `.stitch/DESIGN.md`
 - You MUST update this file before completing your work to continue the loop
 
 ## Execution Protocol
@@ -71,7 +71,7 @@ Before generating, read these files:
 | File | Purpose |
 |------|---------|
 | `.stitch/SITE.md` | Site vision, **Stitch Project ID**, existing pages (sitemap), roadmap |
-| `DESIGN.md` | Required visual style for Stitch prompts |
+| `.stitch/DESIGN.md` | Required visual style for Stitch prompts |
 
 **Important checks:**
 - Section 4 (Sitemap) — Do NOT recreate pages that already exist
@@ -143,7 +143,7 @@ page: achievements
 A competitive achievements page showing developer badges and milestones.
 
 **DESIGN SYSTEM (REQUIRED):**
-[Copy the entire design system block from DESIGN.md]
+[Copy the entire design system block from .stitch/DESIGN.md]
 
 **Page Structure:**
 1. Header with title and navigation
@@ -241,7 +241,7 @@ The skill is orchestration-agnostic — focus on the pattern, not the trigger me
 
 This skill works best with the `design-md` skill:
 
-1. **First time setup**: Generate `DESIGN.md` using the `design-md` skill from an existing Stitch screen
+1. **First time setup**: Generate `.stitch/DESIGN.md` using the `design-md` skill from an existing Stitch screen
 2. **Every iteration**: Copy Section 6 ("Design System Notes for Stitch Generation") into your baton prompt
 3. **Consistency**: All generated pages will share the same visual language
 
@@ -249,7 +249,7 @@ This skill works best with the `design-md` skill:
 
 - ❌ Forgetting to update `.stitch/next-prompt.md` (breaks the loop)
 - ❌ Recreating a page that already exists in the sitemap
-- ❌ Not including the design system block from `DESIGN.md` in the prompt
+- ❌ Not including the design system block from `.stitch/DESIGN.md` in the prompt
 - ❌ Leaving placeholder links (`href="#"`) instead of wiring real navigation
 - ❌ Forgetting to persist `.stitch/metadata.json` after creating a new project
 
@@ -258,6 +258,6 @@ This skill works best with the `design-md` skill:
 | Issue | Solution |
 |-------|----------|
 | Stitch generation fails | Check that the prompt includes the design system block |
-| Inconsistent styles | Ensure `DESIGN.md` is up-to-date and copied correctly |
+| Inconsistent styles | Ensure `.stitch/DESIGN.md` is up-to-date and copied correctly |
 | Loop stalls | Verify `.stitch/next-prompt.md` was updated with valid frontmatter |
 | Navigation broken | Check all internal links use correct relative paths |

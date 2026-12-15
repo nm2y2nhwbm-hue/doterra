@@ -16,8 +16,8 @@
   <meta name="description" content="雫之洞悉 · 返魂堂 精油圖鑑與植物芳香全書，收錄產品規格與傳統植物文獻典籍。">
   <link rel="icon" href="favicon.png?v=3" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-  <link rel="stylesheet" href="style.css?v=22">
-  <link rel="stylesheet" href="cart.css?v=2">
+  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="cart.css?v=1">
 <link rel="stylesheet" href="fonts.css?v=1" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="fonts.css?v=1"></noscript>
   <style>
@@ -73,7 +73,7 @@
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 24px;
       max-width: 1140px;
-      margin: 0 auto 88px;
+      margin: 0 auto 48px;
       padding: 0 16px;
     }
     .card-preview-item {
@@ -96,10 +96,8 @@
     }
     .card-preview-img {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      height: auto;
+      height: 220px;
       object-fit: cover;
-      background: var(--paper-deep);
       border-radius: 10px;
       margin-bottom: 12px;
       border: 1px solid rgba(0,0,0,0.06);
@@ -131,20 +129,9 @@
     /* 131 筆全覽表 */
     .database-table-wrap {
       max-width: 1140px;
-      margin: 0 auto 92px;
+      margin: 0 auto 56px;
       padding: 0 16px;
       overflow-x: auto;
-    }
-    .oils-empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 20px;
-      background: #fdfcf7;
-      border: 1px dashed rgba(197, 160, 89, 0.4);
-      border-radius: 16px;
-      color: #6b7f73;
-      font-size: 14px;
-      line-height: 1.8;
     }
     .database-table {
       width: 100%;
@@ -192,13 +179,8 @@
       display: flex; gap: 18px; margin-bottom: 20px; align-items: flex-start;
     }
     .insight-art {
-      width: 160px; aspect-ratio: 4 / 3; height: auto; object-fit: cover; background: var(--paper-deep); border-radius: 10px;
+      width: 110px; height: 150px; object-fit: cover; border-radius: 10px;
       border: 1px solid var(--gold-hairline); flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    @media (max-width: 520px) {
-      .insight-header { flex-direction: column; align-items: center; text-align: center; }
-      .insight-art { width: 100%; max-width: 240px; }
-      .seal-row { justify-content: center; }
     }
     .insight-title-block { flex: 1; }
     .insight-sku { font-size: 11px; color: var(--sage); letter-spacing: 0.08em; margin-bottom: 4px; font-family: monospace; }
@@ -206,18 +188,17 @@
     .insight-en-title { font-size: 13px; color: var(--sage); margin-bottom: 10px; }
 
     .modal-book-cta {
-      display: inline-flex; align-items: center; justify-content: center; width: 100%; text-align: center;
-      background: var(--forest-deep); color: #FAF6EC; padding: 12px 16px; border-radius: 24px;
-      border: 1px solid var(--forest-deep); text-decoration: none;
+      display: block; width: 100%; text-align: center; background: var(--forest-deep);
+      color: #FAF6EC; padding: 12px 0; border-radius: 24px; text-decoration: none;
       font-size: 14px; font-weight: 700; letter-spacing: 0.08em; transition: all 0.35s ease;
-      box-shadow: 0 4px 14px rgba(45,66,50,0.25); margin-top: 0; font-family: inherit;
+      box-shadow: 0 4px 14px rgba(45,66,50,0.25); margin-top: 14px;
     }
     .modal-book-cta:hover {
-      background: var(--forest); color: #FAF6EC; transform: translateY(-2px);
+      background: var(--forest); transform: translateY(-2px);
     }
   </style>
 </head>
-<body class="has-fixed-nav">
+<body>
 
   <!-- 正式導航列 -->
   <header class="site-nav">
@@ -227,17 +208,10 @@
         <span>雫之洞悉 · 返魂堂</span>
       </a>
       <nav class="site-nav-links">
-        <a href="index.html">首頁</a>
         <a href="cards.html">線上抽牌</a>
-        <a href="oils.html" class="is-active" aria-current="page">精油圖鑑</a>
-        <a href="cart.html">購物車管理</a>
+        <a href="oils.html" style="color:var(--forest-deep); font-weight:700;">精油圖鑑</a>
+        <a href="booking.html" class="site-nav-cta">立即預約</a>
       </nav>
-      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-        <button class="nav-cart-link site-nav-cta" type="button" style="background:transparent;border:1px solid var(--gold-accent,#C5A059);color:var(--forest-deep,#253B2F);padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;" aria-label="查看調息購物清單">
-          🛒<span class="nav-cart-count" style="display:none;background:var(--gold-accent,#C5A059);color:#1A1A1A;border-radius:10px;padding:1px 6px;font-size:11px;font-weight:700;">0</span>
-        </button>
-        <button class="site-nav-cta" type="button" onclick="location.href='booking.html'">立即預約</button>
-      </div>
     </div>
   </header>
 
@@ -287,7 +261,7 @@
     </table>
   </section>
 
-  <!-- 植物芳香與位格全書 Insight Modal 彈窗 -->
+  <!-- 日式自然醫學專家調息 Insight Modal 彈窗 -->
   <div id="insight-modal" class="insight-modal-overlay" onclick="closeModal(event)">
     <div class="insight-card-container" onclick="event.stopPropagation()">
       <button class="insight-close-btn" onclick="closeModal()">&times;</button>
@@ -340,7 +314,6 @@
     </a>
     <p>雫之洞悉 · 返魂堂 · 現代精油心靈指引卡</p>
     <p style="font-size:11px;opacity:0.75;margin:0;">MODERN OIL ORACLE</p>
-    <p class="footer-copyright">© 2026 雫之洞悉 · 返魂堂 · MODERN OIL ORACLE. All rights reserved.</p>
     <p class="compliance-footer-disclaimer">【合規聲明】本網站所載之植物屬性、傳統本草典籍記載與芳療文化筆記，僅供歷史文化與日常香氛知識參考，非指涉任何產品具有醫療效能，亦不作為醫療診斷、治療或預防疾病之依據。</p>
   </footer>
 
@@ -388,11 +361,6 @@
         if (currentFilter === 'ALL') return true;
         return c.pillar && c.pillar.includes(currentFilter);
       });
-
-      if (!filtered.length) {
-        container.innerHTML = `<div class="oils-empty-state">目前沒有符合此位格條件的精油卡片。<br><button type="button" class="catalog-tab-btn" style="margin-top:12px;" onclick="filterPillar('ALL')">顯示全部精油卡片</button></div>`;
-        return;
-      }
 
       filtered.forEach(c => {
         const item = document.createElement('div');
@@ -451,10 +419,6 @@
     function renderDatabase(items) {
       const tbody = document.getElementById('database-tbody');
       tbody.innerHTML = '';
-      if (!items.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:32px 16px; color:#6b7f73;">目前沒有符合搜尋條件的精油項目，請嘗試其他品名或商品編號。</td></tr>`;
-        return;
-      }
       items.forEach(it => {
         const tr = document.createElement('tr');
         const sku = escapeHtml(it.sku || '');
