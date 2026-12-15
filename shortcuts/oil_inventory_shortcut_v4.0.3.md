@@ -104,7 +104,7 @@
 * **後端 Google 試算表資料母體**：
   - 試算表名稱：`精油対照表` / `在庫一覧`
   - 線上試算表連結：[精油対照表 Google Sheets](https://docs.google.com/spreadsheets/d/10VsNYwMoPsZBE7wO5JdhdpEnZw7ldk1FWbT7X5JkrXA/edit?usp=sharing)
-* **GAS 核心程式碼檔**：
+* **GAS 核心程式碼檔（No.72.5 · TW-JP v3.0 合規版）**：
   - 程式碼路徑：[`shortcuts/JIN.md`](file:///d:/01_Project/GitHub/doterra/shortcuts/JIN.md)
   - 核心工作表常數：
     ```javascript

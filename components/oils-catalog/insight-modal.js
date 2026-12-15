@@ -1,6 +1,6 @@
 /**
- * 雫之洞悉 · 返魂堂 · 精油圖鑑自然醫學調息彈窗控制器 (components/oils-catalog/insight-modal.js)
- * 提供 131 款精油圖鑑 Modal、三大位格印章與自然醫學調息箋互動邏輯
+ * 雫之洞悉 · 返魂堂 · 精油圖鑑彈窗控制器 (components/oils-catalog/insight-modal.js)
+ * 提供 131 款精油圖鑑 Modal、三大位格印章與植物文化折疊小百科互動邏輯
  */
 (function() {
   'use strict';
@@ -80,9 +80,11 @@
       }
     }
 
-    // 自然醫學調息指引
+    // 植物文化與古籍小百科（預設重設為收合）
+    const botDet = modal.querySelector('#m-botanical-details');
+    if (botDet) botDet.open = false;
     const docEl = modal.querySelector('#m-doctor');
-    if (docEl) docEl.textContent = oil.doctor_advice || '主調和身心、平衡能量。';
+    if (docEl) docEl.textContent = oil.doctor_advice || '傳統典籍多記載其草木氣息恬淡溫潤，供日常香氛文化賞析參考。';
 
     // 心靈指引與脈輪
     const guideEl = modal.querySelector('#m-guidance');
