@@ -79,9 +79,9 @@
 3. **首頁版面節奏與用詞微調**：
    - 包含「首頁簡易聯絡表單（`#quick-lead`）往下移」、「精簡全站介面 emoji」、「購物入口用詞調整」三項，現階段維持現狀，待後續整體版面排期時一併執行。
 4. **購物清單與購物車系統整體**：
-   - **現況**：已存在 `components/cart/cart.js`、`components/cart/cart.css`、`static/cart.js`、`static/cart.css`、`static/cart.html`（含 `6e91ba3` 既已併入之 `is-cart-page` 隱藏重複浮動按鈕與空清單 CTA 樣式），並對接 `/api/payments/create`（LINE Pay v3 Sandbox）與 `booking.html` 參數帶入。
-   - **已知問題**：電腦版與窄版手機端之跨視窗互動（抽屜開合、加入清單 Toast 回饋、LINE Pay 過渡層、空清單與滿車導轉）尚待完整實機驗收；LINE Pay 仍運作於 Sandbox 沙盒測試模式（`LINE_PAY_STAGE=true`）；購物入口用詞（「加入清單／調息購物清單／購物車管理」）與多頁購買動線尚未最終統一。
-   - **待決事項**：待決定是否保留全頁 `cart.html` 管理面板或簡化購買路徑、確認 LINE Pay 正式特店上線時程與無障礙細部互動規格後再排程調整；**現階段凍結異動，不修改購物清單、購物車、浮動購物車、空清單狀態、加入清單、LINE Pay 結帳與購物車管理面板**。
+   - **現況**：已存在 `components/cart/cart.js`、`components/cart/cart.css`、`static/cart.js`、`static/cart.css`、`static/cart.html`（含 `6e91ba3` 既已併入之 `is-cart-page` 隱藏重複浮動按鈕與空清單 CTA 樣式），並已於 `test/cart-management` 解除 LINE Pay 沙盒結帳跳轉凍結：統一由 `ModernOilCart.checkoutWithLinePay` 串接側邊抽屜與 `cart.html` 全頁結帳、自動偵測本機 Flask／線上 Render (`/api/payments/create`)、處理沙盒模擬確認與 `booking.js` 回跳提示。
+   - **已知問題**：電腦版與窄版手機端之跨視窗視覺互動尚待完整實機驗收；LINE Pay 仍運作於 Sandbox 沙盒測試模式（`LINE_PAY_STAGE=true`）；購物入口用詞（「加入清單／調息購物清單／購物車管理」）與多頁購買動線尚未最終統一。
+   - **待決事項**：待決定是否保留全頁 `cart.html` 管理面板或簡化購買路徑、確認 LINE Pay 正式特店上線時程與無障礙細部互動規格後再排程調整；**除已解凍之 LINE Pay 沙盒結帳跳轉串接外，其餘外觀樣式與文案用詞暫維持現狀，待後續整體排期統一調整**。
 
 
 ## 專案目標與正式環境

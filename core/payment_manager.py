@@ -626,7 +626,41 @@ def generate_merchant_trade_no():
     return f"DTR{now_str}{rand_chars}"
 
 
-def create_payment_order(data, client_ip=None):
+_ALLOWED_ORIGIN_RE = re.compile(
+    r"^(https://doterra-two\.vercel\.app|https://doterra-73pv\.onrender\.com|https?://(localhost|127\.0\.0\.1)(:\d+)?)$",
+    re.IGNORECASE,
+)
+
+
+def resolve_safe_frontend_origin(candidate=None):
+    """驗證並回傳受信任的前端網域（支援線上 Vercel / Render 與本機 localhost 測試）。"""
+    default_origin = os.environ.get("FRONTEND_BASE_URL", "https://doterra-two.vercel.app").rstrip("/")
+    if not candidate:
+        return default_origin
+    raw = str(candidate).strip().rstrip("/")
+    if _ALLOWED_ORIGIN_RE.match(raw):
+        return raw
+    return default_origin
+
+
+def resolve_safe_cancel_url(candidate=None, fallback_origin=None):
+    """驗證並回傳受信任的取消結帳返回網址，防止 Open Redirect。"""
+    origin = resolve_safe_frontend_origin(fallback_origin)
+    default_cancel = f"{origin}/#shop"
+    if not candidate:
+        return default_cancel
+    raw = str(candidate).strip()
+    try:
+        parsed = urllib.parse.urlparse(raw)
+        cand_origin = f"{parsed.scheme}://{parsed.netloc}".rstrip("/")
+        if parsed.scheme in ("http", "https") and _ALLOWED_ORIGIN_RE.match(cand_origin):
+            return raw
+    except Exception:
+        pass
+    return default_cancel
+
+
+def create_payment_order(data, client_ip=None, server_base_url=None):
     """
     建立 LINE Pay v3 付款訂單：
     1. 驗證買家稱謂與聯絡資訊（丁寧さ細緻引導）。
@@ -695,9 +729,17 @@ def create_payment_order(data, client_ip=None):
     merchant_trade_no = generate_merchant_trade_no()
 
     linepay_cfg = get_linepay_config()
-    base_host = os.environ.get("SERVER_BASE_URL", "https://doterra-73pv.onrender.com").rstrip("/")
-    confirm_url = f"{base_host}/api/payments/linepay/confirm"
-    cancel_url = data.get("client_back_url") or "https://doterra-two.vercel.app/#shop"
+    safe_frontend_origin = resolve_safe_frontend_origin(data.get("frontend_origin"))
+    env_server_base = (os.environ.get("SERVER_BASE_URL") or "").strip().rstrip("/")
+    if env_server_base:
+        base_host = env_server_base
+    elif server_base_url and _ALLOWED_ORIGIN_RE.match(str(server_base_url).strip().rstrip("/")):
+        base_host = str(server_base_url).strip().rstrip("/")
+    else:
+        base_host = "https://doterra-73pv.onrender.com"
+
+    confirm_url = f"{base_host}/api/payments/linepay/confirm?{urllib.parse.urlencode({'frontend_origin': safe_frontend_origin})}"
+    cancel_url = resolve_safe_cancel_url(data.get("client_back_url"), fallback_origin=safe_frontend_origin)
 
     request_payload = {
         "amount": total_amount,
@@ -734,6 +776,7 @@ def create_payment_order(data, client_ip=None):
     transaction_id = None
     web_payment_url = None
     app_payment_url = None
+    used_sandbox_mock = False
 
     if linepay_cfg["channel_secret"] != DEFAULT_LINE_PAY_CHANNEL_SECRET:
         try:
@@ -761,10 +804,18 @@ def create_payment_order(data, client_ip=None):
 
     # 若未配置真實金鑰或沙盒連線超時，使用內建安全測試沙盒 Mock（確保單元測試 100% 綠燈）
     if not web_payment_url:
+        used_sandbox_mock = True
         sim_tx_id = f"2026{now_dt.strftime('%m%d%H%M%S')}{random.randint(1000, 9999)}"
         transaction_id = sim_tx_id
         web_payment_url = f"https://sandbox-web-pay.line.me/web/payment/auth?transactionReserveId=SIM_{order_id}&tx={sim_tx_id}"
         app_payment_url = f"line://ch/1234567890/payment/{sim_tx_id}"
+
+    confirm_callback_url = f"{base_host}/api/payments/linepay/confirm?" + urllib.parse.urlencode({
+        "transactionId": str(transaction_id),
+        "orderId": order_id,
+        "amount": str(total_amount),
+        "frontend_origin": safe_frontend_origin,
+    })
 
     # 生成當日調息箋與安心保證標章
     zanshin_oracle = generate_zanshin_oracle(validated_items)
@@ -814,6 +865,9 @@ def create_payment_order(data, client_ip=None):
         "items_count": len(validated_items),
         "payment": {
             "action_url": web_payment_url,
+            "confirm_url": confirm_callback_url,
+            "is_sandbox": linepay_cfg["is_stage"],
+            "is_mock": used_sandbox_mock,
             "method": "REDIRECT",
             "payment_url": {
                 "web": web_payment_url,

@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import traceback
 from flask import Flask, request, abort, jsonify
@@ -29,11 +30,12 @@ if not CHANNEL_ACCESS_TOKEN or not CHANNEL_SECRET:
 app = Flask(__name__, static_folder='static', static_url_path='/static')
 app.config['MAX_CONTENT_LENGTH'] = 128 * 1024
 
-# CORS：同時允許 Render 本身與 Vercel 網域呼叫 API 與 Health 探測端點，
-# 避免因為之後測試網址在兩邊之間切換而被擋。
+# CORS：同時允許 Render、Vercel 網域與本機測試來源呼叫 API 與 Health 探測端點，
+# 避免因為測試網址在兩邊或本機預覽埠切換而被擋。
 CORS(app, resources={r"/*": {"origins": [
     "https://doterra-two.vercel.app",
     "https://doterra-73pv.onrender.com",
+    re.compile(r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"),
 ]}})
 
 line_bot_api = LineBotApi(CHANNEL_ACCESS_TOKEN)

@@ -667,7 +667,7 @@
     }
   }
 
-  // 清空所有品項按鈕
+  // 清空所有品項按鈕與全頁 LINE Pay 一鍵安全結帳
   document.addEventListener('DOMContentLoaded', function() {
     const clearBtn = document.getElementById('btn-clear-all');
     if (clearBtn) {
@@ -675,6 +675,22 @@
         if (confirm('確定要清空購物車內的所有調息選品嗎？')) {
           if (window.ModernOilCart) window.ModernOilCart.clear();
         }
+      });
+    }
+
+    const pageCheckoutBtn = document.getElementById('cart-page-checkout-btn');
+    if (pageCheckoutBtn) {
+      pageCheckoutBtn.addEventListener('click', function(e) {
+        if (!window.ModernOilCart) return;
+        const items = window.ModernOilCart.getItems();
+        if (!items || items.length === 0) return;
+        if (typeof window.fetch !== 'function') return;
+
+        e.preventDefault();
+        window.ModernOilCart.checkoutWithLinePay({
+          note: '由購物車專屬管理面板 LINE Pay 發起',
+          fallbackHref: pageCheckoutBtn.href
+        });
       });
     }
 

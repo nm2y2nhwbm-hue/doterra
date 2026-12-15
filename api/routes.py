@@ -142,7 +142,11 @@ def api_create_payment():
     data = request.get_json(silent=True) or {}
     try:
         client_ip = _request_client_ip()
-        result = payment_manager.create_payment_order(data, client_ip=client_ip)
+        result = payment_manager.create_payment_order(
+            data,
+            client_ip=client_ip,
+            server_base_url=request.host_url.rstrip("/"),
+        )
         return _no_store_json(result, 201)
     except payment_manager.PaymentValidationError as error:
         return _no_store_json(error.to_dict(), error.status_code)
@@ -162,12 +166,16 @@ def api_linepay_confirm():
     transaction_id = request.args.get("transactionId")
     order_id = request.args.get("orderId")
     amount = request.args.get("amount")
+    frontend_origin = request.args.get("frontend_origin")
 
     if request.method == 'POST':
         json_data = request.get_json(silent=True) or {}
         transaction_id = json_data.get("transactionId") or transaction_id
         order_id = json_data.get("orderId") or order_id
         amount = json_data.get("amount") or amount
+        frontend_origin = json_data.get("frontend_origin") or frontend_origin
+
+    frontend_url = payment_manager.resolve_safe_frontend_origin(frontend_origin)
 
     try:
         result = payment_manager.process_linepay_confirm(transaction_id, order_id=order_id, amount=amount)
@@ -176,13 +184,11 @@ def api_linepay_confirm():
             return _no_store_json(result, 200)
 
         # 否則導向前端預約成功/致謝頁面
-        frontend_url = os.environ.get("FRONTEND_BASE_URL", "https://doterra-two.vercel.app")
-        redirect_url = f"{frontend_url}/booking.html?payment=success&order_id={result['order_id']}"
+        redirect_url = f"{frontend_url}/booking.html?payment=success&order_id={urllib.parse.quote(str(result['order_id']))}"
         return redirect(redirect_url, code=302)
     except payment_manager.PaymentValidationError as error:
         if request.headers.get("Accept", "").startswith("application/json") or request.is_json or request.args.get("format") == "json":
             return _no_store_json(error.to_dict(), error.status_code)
-        frontend_url = os.environ.get("FRONTEND_BASE_URL", "https://doterra-two.vercel.app")
         return redirect(f"{frontend_url}/booking.html?payment=failed&error={urllib.parse.quote(error.message)}", code=302)
     except Exception as e:
         return _no_store_json({
